@@ -1,0 +1,2186 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+  10pt,
+  a4paper,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+  \setmainfont[]{DejaVu Serif}
+  \setsansfont[]{DejaVu Sans}
+  \setmonofont[]{DejaVu Sans Mono}
+  \setmathfont[]{DejaVu Math TeX Gyre}
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=25mm]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\ifLuaTeX
+\usepackage[bidi=basic]{babel}
+\else
+\usepackage[bidi=default]{babel}
+\fi
+\babelprovide[main,import]{english}
+\ifPDFTeX
+\else
+\babelfont{rm}[]{DejaVu Serif}
+\fi
+% get rid of language-specific shorthands (see #6817):
+\let\LanguageShortHands\languageshorthands
+\def\languageshorthands#1{}
+\usepackage{microtype}
+\usepackage{fancyhdr}
+\usepackage{booktabs}
+\usepackage{array}
+\setlength{\emergencystretch}{3em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 2pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Research No. 90}
+\fancyhead[R]{\small Reproofread candidate v1.0}
+\fancyfoot[L]{\small Ryutaro Yonezu}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\headheight}{15pt}
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Exact Enumeration of Independent Mutual-Visibility Sets via Structural Decomposition and Boundary Compression},
+  pdfauthor={Ryutaro Yonezu},
+  pdflang={en},
+  colorlinks=true,
+  linkcolor={black},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Exact Enumeration of Independent Mutual-Visibility Sets via
+Structural Decomposition and Boundary Compression}
+\author{Ryutaro Yonezu}
+\date{30 November 2026 \textbar{} Research No.~90, v1.0 reproofread
+candidate}
+
+\begin{document}
+\maketitle
+
+\textbf{PUBLICATION HOLD --- NOVELTY INCONCLUSIVE --- REFERENCES
+PARTIAL}
+
+\textbf{NOT HUMAN PEER REVIEWED. All rights reserved.}
+
+\section{Abstract}\label{abstract}
+
+We study exact multivariate enumeration of independent mutual-visibility
+(IMV) sets in finite simple undirected unweighted graphs. An IMV set is
+independent and admits, for each pair of its vertices, a shortest path
+with no other member in its interior. The central problem is to replace
+individual subset tests by compositional information sufficient to
+preserve these conditions. We give positive (addition-and-multiplication
+only) arithmetic circuits for block graphs and for graphs with clique or
+cycle blocks, of size linear in the number of vertices. For a theta
+block on \(q\) vertices the local circuit has size \(O(q^5)\); for
+subdivisions of a fixed loopless core with \(k\) vertices and \(e\)
+edges, a bound is \(O(q^{k+4e})\). Module substitution distinguishes
+proper nonempty selections from full selections, leading to a
+modular-width bound and a combined block/module parameter. A six-bit
+split interface yields a linear circuit for distance-hereditary graphs
+from their split trees. In contrast, a family of rank-two cuts has
+arbitrarily many distinct contextual acceptance classes and unbounded
+compatibility-matrix rank. For a general two-terminal join, the internal
+visibility constraints reduce to an interval and a damage threshold, and
+cross-region visibility reduces to four distance-difference extrema and
+presence flags. For a fixed piece there are \(O(q^7)\) signatures.
+Contextual equivalence allows representative replacement even without a
+literal signature-update rule. This produces a positive circuit of size
+\(O(Ln^{14})\) for a supplied two-terminal series-parallel expression of
+\(L\) nodes. The circuits support exact weighted evaluation, reverse
+differentiation and maximum-weight selection. The bounds count
+arithmetic operations and are not optimality or bit-complexity claims.
+Finite computational verification and two independent AI audit reports
+are documented; their overall conditional assessment is retained. No
+priority claim is made.
+
+\textbf{Keywords:} independent mutual visibility; exact counting;
+positive arithmetic circuit; graph decomposition; distance profile;
+contextual equivalence; two-terminal series-parallel graph.
+
+\clearpage
+\tableofcontents
+\clearpage
+
+\section{1. Problem, scope and results}\label{problem-scope-and-results}
+
+Write \(G=(V,E)\) and let \(n=|V|\), \(m=|E|\). For \(S\subseteq V\),
+define
+
+\[S\in\mathcal F(G)\iff S\text{ is independent and }\quad
+d_{G-(S\setminus\{x,y\})}(x,y)=d_G(x,y)<\infty\quad(x\ne y\in S).\]
+
+The empty set and singletons belong to \(\mathcal F(G)\). Distances
+involving absent vertices, or disconnected pairs, are infinite. The
+multivariate enumerator is
+
+\[\mathcal I_G(\mathbf z)=\sum_{S\in\mathcal F(G)}\prod_{v\in S}z_v.\]
+
+At \(z_v=x\) it records counts by cardinality; at \(z_v=1\) it counts
+all sets. We seek a compact arithmetic circuit, not explicit expansion
+of all monomials. A positive circuit uses binary addition,
+multiplication, constants 0 and 1, and vertex variables; indices and
+preprocessing can use ordinary integer arithmetic. Evaluations at
+negative or zero weights are allowed. Gate counts are distinct from
+numerical bit cost. Except where explicitly allowed (disjoint-union
+modules), structural arguments are for connected pieces. For
+disconnected graphs the nonempty IMV families are the disjoint sum of
+the nonempty families of the connected components.
+
+\subsection{Results at a glance}\label{results-at-a-glance}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Structure / parameter
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Circuit-size upper bound
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Proof section
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Block graph & \(O(n)\) & 2 \\
+Blocks all cliques or cycles & \(O(n)\) & 3 \\
+General blocks of maximum order \(b\) & \(O(n3^b)\) & 3 \\
+Fixed core subdivisions (local) & \(O(q^{k+4e})\) & 4 \\
+Theta block (local) & \(O(q^5)\) & 4 \\
+Modular width \(w\) & \(O(n3^w)\) & 5 \\
+Hybrid nonclique quotient-block size \(b\) & \(O(n4^b)\) & 5 \\
+Split labels of order at most \(w\) & \(O(n64^{w-1})\) & 6 \\
+Distance-hereditary graph, supplied split tree & \(O(n)\) & 6 \\
+Two-terminal series-parallel (TTSP) expression, \(L\) nodes &
+\(O(Ln^{14})\) & 7--8 \\
+\end{longtable}
+
+The local theta and fixed-core bounds can be substituted into the
+ordinary block transfer, adding the local sizes over all blocks. The
+module/block hybrid is a distinct transfer with partial selections and
+does not inherit the ordinary cycle or theta transfer without further
+proof. The split and TTSP algorithms use their own decompositions. The
+bounds are not claims that other algorithms cannot do better.
+
+\subsection{Related work and contribution
+boundary}\label{related-work-and-contribution-boundary}
+
+The IMV concept and its complexity are discussed in \emph{Independent
+mutual-visibility coloring and related concepts} {[}1{]} and in the
+related work {[}14{]}; for the underlying mutual-visibility concept see
+{[}15{]}. Visibility polynomials for the usual visibility variants are
+studied in {[}2, 3{]}. The independent condition changes the families
+being counted. The linear-time distance-hereditary result in {[}4{]}
+concerns mutual-visibility parameters; split decomposition itself is
+standard {[}5{]}. The lifting idea for lexicographic products occurs in
+{[}1, Lemma 21 and Theorem 22{]}; the present module transfer retains
+the possibility of fully selected edgeless modules and counts nonuniform
+substitutions. Modular width and its algorithmic uses are established
+{[}6, 7{]}.
+
+Distance profiles at separators {[}8{]}, contextual equivalence and
+representative replacement {[}9, 10{]}, and rank-width methods {[}11,
+12{]} are existing ideas. Metric extensions of MSO {[}13{]} are
+particularly relevant to generic counting and optimization: their
+parameterizations involve additional metric structure, including
+bag-connected treewidth or geodesic clique-width. The present work gives
+explicit positive circuits and a concrete rank-two interface
+obstruction; it does not assert novelty of generic logical tractability
+or rule out other methods. An explicit small interface is the
+contribution under investigation, not a claim that every stated
+existence result is new. The literature review is partial and comparison
+with {[}13{]} is not exhaustive. No identical combined theorem was
+identified in the targeted searches recorded in the research notes; this
+is not a novelty determination.
+
+\subsection{Proof organization and
+provenance}\label{proof-organization-and-provenance}
+
+The main theorem statements below are accompanied by their constructive
+arguments. To preserve traceability to the audited mathematical record,
+technical derivations retain the notation of the corresponding research
+versions. References to v0.xx in a proof identify the archived proof
+record; the corresponding integrated argument is located via the
+crosswalk in Section 10. No additional unpublished assumption is
+intended. Earlier bounds and the subtraction-using cycle construction
+are superseded where indicated. The final cycle construction is
+positive; the final TTSP argument requires contextual equivalence, not
+raw signature congruence. The manuscript is an editorial integration of
+the audited notes, with an editorial reproofreading pass, not an
+additional independent audit of this edited version.
+
+\section{2. Block graphs (v0.5)}\label{block-graphs-v0.5}
+
+\textbf{Theorem 2.1.} A connected block graph has an \(O(n)\) positive
+IMV circuit after its block incidence tree is constructed. All
+coefficients of the univariate enumerator can be computed in \(O(n^2)\)
+arithmetic operations. If \(n\ge2\), its largest IMV set has cardinality
+equal to the number of blocks containing a simplicial vertex.
+
+\subsubsection{Scope}\label{scope}
+
+Finite, nonempty, simple, connected block graph G. For n=1 use an
+incidence tree consisting of the vertex alone. An independent
+mutual-visibility (IMV) set is an independent vertex subset such that
+each pair has a shortest path with no other selected vertex internally.
+Empty and singleton sets are included. Every block is a clique,
+including bridge blocks. The incidence tree T has a node for every graph
+vertex and every block, with membership edges. The usual block-cut tree
+augmented by non-cut vertex leaves is T. T is a tree; every graph
+geodesic is unique and is the sequence of vertex nodes on the
+corresponding T-path (each block can be crossed by one graph edge).
+Therefore S is IMV exactly when (i) each block contains at most one
+selected vertex and (ii) no selected vertex is internal on any T-path
+between two selected vertices. Equivalently for
+\textbar S\textbar\textgreater=2 every selected vertex is a leaf of its
+spanning subtree.
+
+\subsubsection{Recursive families and
+proof}\label{recursive-families-and-proof}
+
+Root T at a vertex. At a node t consider nonempty IMV sets contained in
+its descendants, including t if a vertex. Call a set open when no
+selected vertex is a proper ancestor of another selected vertex in this
+rooted subtree. Thus the path from t to each selected vertex has no
+selected proper ancestor. B\_t is the family of open sets, D\_t the
+complementary family of nonempty IMV sets; A\_t is the subfamily of B\_t
+excluding t for a vertex node, or excluding all child vertex nodes for a
+block node. Openness itself is not sufficient for independence with an
+external selected vertex adjacent through a shared block; A records
+exactly the boundary restriction needed. For a block node the parent
+vertex is not part of its descendant set.
+
+A closed child set cannot be combined with a nonempty sibling set: the
+path from a selected descendant to a selected vertex outside that child
+contains the selected proper ancestor internally. The same obstruction
+holds with a selected parent vertex. For an unselected vertex node, open
+sets from child blocks can be combined freely, since these subtrees have
+disjoint vertex sets, no edges between them, and paths go through the
+unselected parent. If the vertex is selected, only the singleton is
+open. A nonsingleton valid set containing the parent can use exactly one
+child block (two would force the selected parent internally), and within
+that block must use an open set with no selected child vertex, since
+those are adjacent to the parent. These cases are disjoint and exhaust
+the possibilities.
+
+For a block node a selected child root is allowed in at most one branch.
+In an open set, such a branch must be its singleton, because a selected
+child root is an ancestor of all its other vertex descendants. Other
+branches may have any open set excluding their child root. With no
+selected child root all branches are unrestricted A sets. Paths across
+branches contain only the two child roots and the block node at the
+interface, so these choices ensure both conditions. Closed sets are
+exactly closed sets in one branch, by the obstruction above. These cases
+are disjoint and exhaustive, even with empty child lists.
+
+Write A,B,D also for their multivariate generating polynomials; each
+selected vertex v contributes z\_v. For a vertex \(v\) with child blocks
+\(b\):
+
+\[\begin{aligned} A_v&=\prod_b(1+B_b)-1,\\ B_v&=A_v+z_v,\\ D_v&=\sum_b D_b+z_v\sum_b A_b.\end{aligned}\]
+
+For a block \(b\) with child vertices \(v_i\):
+
+\[\begin{aligned} A_b&=\prod_i(1+A_{v_i})-1,\\ B_b&=A_b+\sum_i z_{v_i}\prod_{j\ne i}(1+A_{v_j}),\\ D_b&=\sum_i D_{v_i}.\end{aligned}\]
+
+Empty products are 1 and empty sums 0. Induction on subtree height
+yields \(\mathcal I_G=1+B_r+D_r\), with every valid monomial generated
+once. The formula is independent of root. Specialization z\_v=x yields
+the size-count polynomial; arbitrary scalar specialization gives
+weighted counting. The earlier v0.1 LCA formula is superseded by this
+proof and is not required for the publication theorem or the final
+verification.
+
+\subsubsection{Maximum cardinality}\label{maximum-cardinality}
+
+For n\textgreater=2, let L be the set of blocks with at least one
+simplicial vertex, equivalently a vertex belonging to exactly one block.
+Selecting one such vertex per block yields independent vertices;
+simplicial vertices cannot be internal on a geodesic. This proves the
+lower bound \textbar L\textbar. For any IMV set S with
+\textbar S\textbar\textgreater=2, let U be its minimal spanning subtree
+in T. Every selected vertex is a leaf of U. If it has degree one in T,
+assign it its sole incident block, which lies in U. Otherwise choose an
+edge incident with it outside U. The corresponding component outside U
+contains a leaf of T (choose a farthest node from the attachment),
+necessarily a vertex node because block nodes have degree
+\textgreater=2. Assign the block incident with that leaf; it is outside
+U. Components chosen for distinct selected vertices are disjoint, as T
+is a tree. Their assigned blocks cannot coincide with those in U. Two
+selected simplicial vertices cannot be assigned the same block by
+independence. Thus the assignment is injective into L. For
+\textbar S\textbar\textless=1, \textbar L\textbar\textgreater=1 follows
+from existence of a leaf of T. This proves equality. The singleton graph
+has maximum 1. From incidence degrees, L can be counted in O(n) time
+after incidence construction; the older small-case oracle intentionally
+uses a different, slower adjacency-based criterion.
+
+\subsubsection{Arithmetic complexity}\label{arithmetic-complexity}
+
+Use \(P=0\) and \(P\leftarrow P+a+Pa\) to accumulate nonempty products
+(the new value uses the old \(P\)). For the block weighted sum use
+\(R=0\) and \(R\leftarrow R(1+a)+z(1+P)\) before updating \(P\). Here
+\(a=A_{v_i}\), \(z=z_{v_i}\) and \(P\) is the previous prefix. Vertex
+\(D\) sums may be updated as
+\(D\leftarrow D+D_{\mathrm{child}}+z_v A_{\mathrm{child}}\). All gates
+use addition and multiplication, constants 0 and 1, and variable inputs; O(1) gates per child link. If b is the
+number of blocks, sum of block sizes=n+b-1, each size\textgreater=2,
+hence b\textless=n-1. O(n) gates and incidence-tree traversal after
+O(n+m) graph decomposition (standard biconnected component algorithm).
+Iterative postorder avoids recursion depth limitations. Circuit
+construction and scalar evaluation are O(n) elementary operations;
+arithmetic claims do not count bit lengths. Expanded multivariate output
+may be exponential.
+
+For dense univariate coefficient arrays with schoolbook convolution,
+every product combines disjoint variable supports. In the prefix folds,
+supports are contained in earlier child subtrees versus the current
+child subtree (or its root); each ordered pair of distinct original
+vertices can be charged at only its lowest common ancestor, a bounded
+number of times in the constant number of product types. For
+\(z_v A_{\mathrm{child}}\) at vertex v, each pair involving v and a
+descendant is charged only at v. For \(z_{v_i}(1+P)\) at a block the
+same prefix/current-child bound applies. Degree is bounded by support
+size. The quadratic terms in convolution cost sum to O(n\^{}2) by these
+pair charges; the linear and constant terms cost O(n) per gate over O(n)
+gates. Additions cost at most O(n) each. This proves O(n\^{}2)
+arithmetic operations for coefficients (and O(n\^{}2) coefficient
+storage for the simple all-gates implementation). No claim of bit
+complexity.
+
+\subsubsection{Consequences of the
+circuit}\label{consequences-of-the-circuit}
+
+Reverse mode: evaluate gates forward at z, initialize output adjoint 1
+and all other adjoints 0, then reverse each addition by adding its
+adjoint to both inputs, each multiplication by adding the adjoint times
+the opposite input value. Each gate has bounded fan-in, hence O(n)
+arithmetic operations for all derivatives. This is valid for zero or
+negative evaluations with no division. At all ones, each derivative
+counts sets containing the corresponding vertex. At arbitrary weights
+the derivative alone excludes the differentiated factor; weighted mass
+of sets containing v is z\_v times the derivative.
+
+Max-plus: map + to max, * to plus, 0 to minus infinity, 1 to zero and
+z\_v to finite real w\_v. Every monomial is squarefree; a product gate
+has disjoint variable supports by the construction. The output is the
+maximum total vertex weight of an IMV set, including the empty set.
+Store a maximizing input per sum gate and traverse the selected inputs
+and both product inputs from the output, visiting each reachable gate at
+most once. Disjoint supports guarantee that a nonconstant gate cannot be
+used twice in a selected product expansion (otherwise some variable
+would be repeated); shared constants are harmless. Mark selected
+variable nodes and list them once. This gives O(n) arithmetic operations
+and graph traversal steps for optimum and witness. The verification uses
+integer masks for small instances and tests; it is not a bit-complexity
+proof.
+
+\section{3. Ordinary block transfer and cycles
+(v0.6--v0.9)}\label{ordinary-block-transfer-and-cycles-v0.6v0.9}
+
+\subsection{3.1 Arbitrary blocks: port
+transfer}\label{arbitrary-blocks-port-transfer}
+
+The incidence tree of a connected graph has a vertex node for each
+original vertex and a node for each block. Every geodesic between
+different branches must pass their attachment vertices, and every
+geodesic between vertices in the same block stays in that block: an
+excursion outside it would return at the same cut vertex and be longer.
+At a vertex node \(v\), define a nonempty set to be open if every
+selected vertex has a geodesic to \(v\) with no selected internal
+vertex, and if \(v\) is selected the set is the singleton \(\{v\}\).
+Define \(B_v\) as the open enumerator, \(A_v\) as its subfamily with
+\(v\) unselected, and \(D_v\) as the remaining nonempty internally valid
+enumerator. At a block node with parent port \(p\), use \(B\) for
+nonempty child configurations valid with a virtual active unselected
+parent, \(A\) for those valid when the parent is selected (without its
+weight), and \(D\) for internally valid nonempty configurations failing
+the virtual-parent test.
+
+For each child vertex \(i\), choose empty (weight 1), an open set
+excluding its root (weight \(u_i=A_i\)), or the selected root alone
+(weight \(z_i\)). Call the active unselected ports \(X\), and the
+selected ports \(T\). A configuration is valid precisely when \(T\) is
+independent and for every distinct \(a,b\in X\cup T\),
+
+\[d_{H-(T\setminus\{a,b\})}(a,b)=d_H(a,b).\]
+
+Indeed all cross-branch geodesics use the ports, with endpoint subpaths
+certified by openness; no adjacency crosses branches except between
+adjacent selected ports. The weight is the product of the chosen child
+weights. Test the parent by adjoining \(p\) to \(X\) for \(B\) or to
+\(T\) for \(A\); the latter also tests independence and the effect of
+\(p\) on all internal pairs. If internally valid but the virtual test
+fails, count the configuration in \(D\). A closed child cannot be
+combined with any nonempty sibling or selected parent, since its
+boundary path is blocked; add its weight to \(D\) alone. All other child
+choices partition the configurations. The vertex recurrence of Section 2
+remains valid: a selected root can use only one nonempty branch, which
+must be \(A\)-compatible. Thus postorder induction proves exactness,
+with final output \(1+B_r+D_r\).
+
+For a block of order \(q\), enumerating \(3^{q-1}\) profiles and
+checking a constant number of parent roles gives \(O(q3^q)\) positive
+gates and \(O(q^3 3^q)\) elementary construction operations (BFS from at
+most \(q\) active sources). The sum of block orders is at most \(2n-2\)
+for \(n\ge2\). Hence if every block has order at most \(b\), the circuit
+bound is \(O(n3^b)\), and construction is \(O(nb^2 3^b+n+m)\). Cliques
+can instead use the linear transfer of Section 2 even when large. This
+establishes the general block-composition basis used by the specialized
+transfers below.
+
+\subsection{3.2 A linear positive transfer for arbitrary
+cycles}\label{a-linear-positive-transfer-for-arbitrary-cycles}
+
+\textbf{Theorem 3.2.} The ordinary three-role transfer on a cycle of
+length \(\ell\) has \(O(\ell)\) positive circuit size and construction
+operations. Consequently any graph with only clique and cycle blocks,
+including every connected cactus, has an \(O(n)\) circuit after block
+decomposition. The cycle formulas below use \(n\) for the local cycle
+order.
+
+\subsubsection{Setting and statement}\label{setting-and-statement}
+
+Let n\textgreater=3, h=floor(n/2), g=n-h, parent p=0 by rotation. Each
+child port i has three options: empty, active unselected with weight
+u\_i, or selected with weight z\_i. Set u\_0=z\_0=0. q\_i=1+u\_i. Valid
+configurations (X,T), X and T disjoint, have T independent and a
+shortest path avoiding T internally between each pair in X union T. A
+counts nonempty child configurations valid with parent selected, B
+counts those valid with parent active unselected, D counts internally
+valid nonempty configurations not valid with parent active unselected. A
+is contained in B; B,D are disjoint. The local classification of v0.7:
+\(|T|=0\) unrestricted; \(|T|=1\), X lies in the path after the selected port and
+spans at most h; \(|T|=2\), X empty or contained in one oriented gap
+a-\textgreater b of length d, in J={[}max(a+1,b-h),min(b-1,a+h){]}; \(|T|=3\),
+X empty and all cyclic gaps in {[}2,h{]}; \(|T|\geq4\) impossible.
+These follow because a geodesic on a cycle is a shorter of the two arcs
+(either when tied). If X occupies two distinct gaps, both paths between
+them contain selected ports; with \textgreater=3 selected ports every
+consecutive gap must be \textless=h, and no active unselected port can
+see all three. With \textgreater=4 selected ports, a pair nonconsecutive
+in either direction cannot see each other. For \(|T|=2\) each X port must see
+both selected endpoints via its own gap, and the interval J has diameter
+\textless=h, so pairwise visibility there follows. For \(|T|=1\) the only path
+between two X ports avoiding the selected port is the corresponding
+subpath. All cases require independent T.
+
+Theorem: A,B,D have a uniform O(n)-size circuit over the free
+commutative semiring with operations +,* and constants 0,1. Thus all
+semiring specializations are valid. No subtraction/division on weights
+is used. Indices and loop bounds may use integer subtraction. Below
+P(l,r)=product q\_i, E(l,r) is the nonempty subset polynomial on the
+interval; empty intervals give P=1,E=0. Define prefix P\_i=P(1,i),
+suffix Q\_i=P(i,n-1), W\_k=sum\_\{t=1..k\} z\_t P\_\{t-1\}. All
+references outside a specified range are zero for endpoint weights; u
+and q use periodic indices when needed.
+
+\subsubsection{A: parent selected}\label{a-parent-selected}
+
+With no other selected port, partition nonempty X by its first port i
+clockwise after 0. Contribution sum\_i u\_i P(i+1,min(n-1,i+h)). With
+one other selected port b in {[}2,n-2{]}, contribution z\_b for X empty
+and z\_b E(J) for each of the two oriented gaps. For the gap
+0-\textgreater b, J={[}1,b-1{]} if b\textless=h, otherwise {[}b-h,h{]}.
+Compute prefix nonempty values and suffix nonempty values ending at h;
+reflect for the other gap. With two other selected ports a\textless b, a
+in {[}2,h{]}, b in {[}g,n-2{]}, b-a in {[}2,h{]}; sum z\_a times a
+sliding interval sum of z\_b. These exhaust cases and count each once.
+
+\subsubsection{B: parent active
+unselected}\label{b-parent-active-unselected}
+
+No selected port: E(1,n-1). One selected t: in the path after t, the
+first active port may be parent 0 (lifted to n), yielding z\_t
+P\_\{min(h,t-1)\}, or v before n.~In the latter case v in {[}g,n-1{]}, t
+in {[}1,v-1{]}, and k=v+h-n\textgreater=0. If t\textless=k the available
+arc after v ends at t+n-1; otherwise it ends at v+h. Therefore the sum
+is u\_v Q\_\{v+1\} {[}W\_k + P\_k sum\_\{t=k+1..v-1\} z\_t{]}. The
+latter sum is a fixed-offset sliding window {[}v-(g-1),v-1{]}. These
+classes are unique and include cases with no other active unselected
+child.
+
+Two selected ports: the gap containing the parent is a-\textgreater n+b,
+with g\textless=a\textless=n-1, 1\textless=b\textless=h, b\textless=a-2
+(independence). Both endpoints see p exactly when n-a\textless=h and
+b\textless=h. All active unselected ports must be in the permitted
+interval of this gap. If a-b\textgreater=g (short gap), product of
+optional weights is Q\_\{a+1\} P\_\{b-1\}; if 2\textless=a-b\textless g
+(long gap), it is Q\_\{n+b-h\} P\_\{a+h-n\}. Hence the short-gap sum
+uses prefixes of z\_b P\_\{b-1\} for b\textless=min(h,a-g), and the
+long-gap sum uses a sliding sum of z\_b Q\_\{n+b-h\}, b in
+{[}a-g+1,a-2{]} intersect {[}1,h{]}. No three-selected case is
+compatible with parent active.
+
+\subsubsection{D: closed configurations
+directly}\label{d-closed-configurations-directly}
+
+No selected port: impossible. One selected t: parent visibility fails
+exactly when some active port is more than h from parent along the path
+after t. Since n\textless=2h+1, both sides cannot fail for the same t.
+In the forward case (parent at n, earlier offending ports), the first
+active v satisfies 1\textless=t\textless v\textless g; all other active
+ports lie in {[}v+1,v+h{]}. Contribution sum\_\{v=2..g-1\} u\_v
+P(v+1,v+h) sum\_\{t=1..v-1\} z\_t. Reflect for the opposite case. No
+empty-X term fails.
+
+Two selected ports: for X nonempty its unique gap determines the
+configuration. If this gap does not contain parent, D always holds
+(adding parent puts active unselected ports in two gaps). In a short
+nonwrapping gap a\textless b with 2\textless=b-a\textless=h, contribute
+z\_a z\_b E(a+1,b-1). In a long gap h\textless d=b-a\textless=n-2 use
+J={[}b-h,a+h{]}. If it does wrap around parent, it is bad exactly when
+n-a\textgreater h or b-n\textgreater h, with b lifted into
+{[}n+1,2n-1{]}. These are disjoint since d\textless=n-2. The first uses
+a in {[}1,g-1{]}, the second reflection. In bad wrapping gaps include
+z\_a z\_b {[}1+E(J){]} to account also for X empty; each such pair has a
+unique parent-containing gap. If X empty and the parent gap is good, B
+holds; no other empty terms belong to D.
+
+For all long-gap terms set r=a+h, l=b-h. Then l in
+{[}r-(h-1),r-(2h-n+2){]}. Nonwrapping endpoints a,b in {[}1,n-1{]}; bad
+wrapping a in {[}1,g-1{]}, b in {[}n+1,2n-1{]}. Mask the endpoint weight
+to zero outside those ranges. The product to aggregate is E(l,r). For
+short nonwrapping gaps use fixed-offset window a in {[}b-h,b-2{]}, then
+append common trailing port b-1. For long gaps use the l-window and
+append the common trailing interval {[}r-(2h-n+2)+1,r{]}. The following
+positive associative summary evaluates each such weighted nonempty
+suffix sum in constant arithmetic per window update. A segment has
+(P,E,S,R), with S=sum start weights, R=sum start weights times nonempty
+suffix (including or excluding the start, fixed by case). Concatenation:
+(P1 P2, E1+E2+E1 E2, S1+S2, R1 P2+S1 E2+R2). Singleton:
+P=1+u,E=u,S=w,R=wu (inclusive) or 0 (exclusive). For the short case use
+exclusive; long inclusive. Appending a common trailing interval gives R
+P\_tail+S E\_tail. For bad wrap add S as well. Multiply by remaining
+endpoint weight. This establishes all D terms with two selected ports.
+
+Three selected ports: all belong to D; no active unselected ports. Split
+circle into consecutive halves of sizes g and h. A valid triple cannot
+lie entirely in one half, as its complementary gap would exceed h.
+Uniquely one half contains two vertices; rotate by g for the other case.
+For a\textless b in first half, c in second, required gaps yield a in
+{[}c-n+2,c-g{]}, b in {[}c-h,c-2{]}, b-a\textgreater=2. The remaining
+upper bound b-a\textless=h holds automatically because first half size
+\textless=h+1. Set t=c-h. Since a\textless=t and b\textgreater=t,
+partition by b\textgreater=t+2, b=t+1, b=t. In first case use all a;
+second use a\textless=t-1; third a\textless=t-2. Also keep
+b\textless=c-2 and mask endpoints to first half. These are products of
+interval sums and at most two boundary terms, all with endpoints fixed
+offsets of c.~Every triple occurs once. n\textless6 has no independent
+triple.
+
+\subsubsection{Complexity, composition,
+optimization}\label{complexity-composition-optimization}
+
+Each prefix/suffix and each of the constant number of scans is linear.
+Associative summaries use the two-stack sliding aggregate: every item is
+inserted, transferred and removed at most once; the aggregate uses
+constant arithmetic. Thus fixed-size summaries use O(n) gates and O(n)
+storage in semiring elements. All branch decisions depend on indices
+only. Unrolling yields a uniform positive circuit.
+
+For graphs whose blocks are cliques or cycles, combine with v0.6
+incidence-tree transfer. The vertex recurrence is A\_v=nonempty product
+over child B, B\_v=A\_v+z\_v, D\_v=sum child D + z\_v sum child A. At a
+block apply the local transfer with u\_i=A\_i and add child D to local
+D. The clique transfer is the v0.5 linear positive recurrence. The final
+polynomial is 1+B\_root+D\_root. Each pair of selected vertices in
+different incidence subtrees has a shortest path through its attachment
+ports; shortest paths between ports stay inside their block.
+Consequently the local tests are necessary and sufficient, and closed
+subtrees cannot join another nonempty subtree. The incidence tree has
+O(N) port incidences, so the total positive circuit size is O(N).
+Separately, input reading and block decomposition cost O(N+M). This is
+arithmetic, not bit complexity. The graph traversal used in verification
+is recursive and not a large-depth production implementation; it can be
+replaced by a postorder traversal without altering the circuit.
+
+Max-plus substitution yields maximum weight including empty set for
+arbitrary real weights; arithmetic operations now max and addition,
+constants -infinity and zero. Store a winning branch and pointers for
+products, and discard variable-free identity branches. Every chosen
+nonconstant gate occurs at most once in a winning derivation, since
+otherwise some variable would be repeated in a monomial, contradicting
+the squarefree output polynomial with positive coefficients. Thus O(N)
+backtrace yields an actual optimal set. The verification uses explicit
+witnesses for small local cases and pointer witnesses for mixed graphs.
+Reverse-mode arithmetic differentiation also takes O(N) arithmetic
+operations. The general arbitrary-block FPT and v0.5 results remain
+separate.
+
+\section{4. Fixed-core subdivisions and theta blocks
+(v0.10--v0.14)}\label{fixed-core-subdivisions-and-theta-blocks-v0.10v0.14}
+
+The final bound for ordinary theta transfers is \(O(q^5)\), obtained by
+combining the low-obstacle tensor construction with direct
+projection-window sums for two or more obstacles. The intermediate
+bounds are included only to explain the dependence of the final proof,
+not as separate final claims. The interval-hull lemma applies with fixed
+obstacles and fixed extra endpoints. After paired-tail compression,
+parent visibility can vary across optional vertices: the explicit
+good/bad flags below are mandatory. No assertion of constant parent
+visibility is made for a compressed paired-tail class.
+
+\subsection{4.1 Occupancy and hull lemmas
+(v0.10)}\label{occupancy-and-hull-lemmas-v0.10}
+
+\subsubsection{Model}\label{model}
+
+In a connected finite simple unweighted graph H, a port configuration
+consists of disjoint sets X (active unselected) and T (selected).
+Validity means T is independent and every pair a,b in P=X union T has a
+shortest path whose interior avoids T. Write V\_T(a,b) for the latter
+pair predicate, including when an endpoint belongs to T. For parent p, A
+is the sum over nonempty child configurations valid when p is selected,
+B when p is active unselected, and D over internally valid nonempty
+child configurations invalid with p active unselected. Parent
+contributes no weight. A is a subfamily of B; B and D partition the
+valid child configurations. A configuration of child ports has weight
+product u\_i over X times product z\_i over T, excluding p.~Closed child
+subtrees are separately added to block D by the v0.6/v0.9 composition
+recurrence.
+
+\subsubsection{Lemma 1 (path occupancy and theta
+bound)}\label{lemma-1-path-occupancy-and-theta-bound}
+
+On a path with degree-two internal vertices at most three internal
+vertices can belong to a valid T. If four occur in order a,b,c,d, any
+path from b to d must cross a or c internally. If three occur, their
+middle vertex cannot see any vertex of T outside the path interior
+without crossing one of the outer two. These statements use even
+ordinary connectivity, hence also shortest-path visibility. A theta
+consists of three internally disjoint paths between distinct poles s,t;
+at most one path has length one. Its IMV number is at most 4. If three
+internal selected vertices lie on one path, all selected vertices lie
+there, hence at most three. Otherwise at most two per path. If both
+poles are selected, internal selected vertices on different paths cannot
+see one another without crossing a selected pole; and two internal
+selected vertices on the same path prevent s or t from seeing the
+farther one without crossing a selected vertex. If exactly one pole is
+selected and two internal selected vertices occur on one path, the
+nearer one cannot see any selected vertex outside that path other than
+the selected pole. Otherwise at most one per path, giving at most four.
+If neither pole is selected and at least five internal vertices are
+selected, at least two paths have two selected vertices and all three
+paths contain a selected vertex. Choose the s-nearest selected vertex of
+the first double path and t-nearest of the second double path. They can
+exit their paths only toward their respective poles, and no s-t path
+avoids the other selected vertices. Contradiction. Sharpness: lengths
+(1,4,4), select the first and last internal vertices on both length-four
+paths. Their distances are 2 on the same path or via the same pole and 3
+via the pole edge for opposite ends on different paths; each indicated
+route avoids other selected vertices and is shortest. Thus universal
+upper bound 4 is attained.
+
+\subsubsection{Lemma 2 (component and interval
+hull)}\label{lemma-2-component-and-interval-hull}
+
+If X is nonempty, all its vertices lie in one component C of H-T,
+because two X endpoints may not use any vertex of T. Suppose H is a
+subdivision of a fixed loopless multigraph with distinguished core
+vertices and paths (the resulting H is simple). On each subdivided edge,
+split its internal vertices into maximal runs in C. For each nonempty X
+intersection with a run retain its minimum and maximum along that run.
+Retain every core vertex of X. Write R for these representatives. For
+any extra fixed endpoints W (possibly including p), pair visibility of
+all of T union R union W is equivalent to pair visibility of all of T
+union X union W, with the same fixed obstacle set T. In the application
+W is empty or \{p\}. Proof: necessity by inclusion. Sufficiency: for an
+endpoint in the interior of a represented interval, a simple shortest
+path to a vertex outside the interval must first meet an extreme, as its
+internal path vertices have degree two. For two endpoints inside the
+same interval the shortest path either stays within it (already avoids
+T), or leaves and reenters through extremes. For endpoints in distinct
+intervals, remove the initial and terminal interval subpaths when
+applicable. The remaining subpath is shortest between its endpoints
+(extremes or fixed endpoints), so replace it by an equally short
+T-avoiding path certified by the representative condition. All removed
+initial/terminal segments are T-free. For two endpoints one of which is
+a fixed W inside the same interval, the same argument applies: either
+the path stays in the interval or it passes through both extremes. The
+resulting walk has the original shortest-path length, so it is a
+shortest path (positive unit lengths exclude a repeated vertex). This
+covers all pairs. Empty and singleton run intersections are separate
+cases. Independence depends only on T.
+
+\subsection{4.2 Paired-tail compression and the fixed-core bound
+(v0.11)}\label{paired-tail-compression-and-the-fixed-core-bound-v0.11}
+
+\subsubsection{Setup}\label{setup}
+
+Use the port model of Section 4.1 and the A/B/D transfer of Section 3. H
+is a simple subdivision of a fixed connected loopless multigraph K with
+k\textgreater=2 vertices and e\textgreater=1 edges; each edge has a
+distinguished internal degree-two path. T is the selected obstacle set,
+independent and mutually visible. X consists of active nonselected
+vertices. Visibility V\_T(a,b) means a shortest a-b path with no
+internal vertex in T. Pre-filter each eligible active vertex x by
+V\_T(x,t) for every t in T; remove the parent p from active choices. If
+X is nonempty it is contained in a unique component C of H-T. A uses T
+containing p, without counting p's weight. B/D use T not containing p,
+classifying whether p is visible from all endpoints. Child
+configurations must be nonempty.
+
+\subsubsection{Lemma (paired-tail
+compression)}\label{lemma-paired-tail-compression}
+
+The intersection of the internal vertices of any subdivided edge P with
+C has at most two runs. Indeed every internal run touching neither core
+endpoint is an isolated component of H-T, and any remaining run connects
+to C only at its own endpoint. Two distinct runs therefore imply both
+core endpoints s,t belong to C, and at least one internal vertex of P
+belongs to T. Orient coordinates from s to t, let L be the path length.
+If both runs are active, retain only the active vertex a farthest from s
+in the s-run and b farthest from t in the t-run (also write a,b for the
+corresponding distances). Any T-avoiding path between these
+representatives must go via s and t and use a T-free s-t path. Its
+minimum length is a+d+b where d is the distance in H-T between s and t.
+If the representatives are visible, comparison with the direct path in H
+gives a+b+d \textless= L-a-b; hence a,b \textless= L/2.
+
+Any two vertices within one of these retained prefixes have coordinate
+difference delta \textless= L/2. Their direct internal path is T-free,
+and any simple path not using that segment must leave the subdivided
+edge through a core endpoint and re-enter at the other, with length
+\textgreater= L-delta \textgreater= delta. Thus they are mutually
+visible. For an outside active vertex y, any T-free shortest path from a
+representative to y must first leave its run through its core endpoint,
+since the other exit is blocked by T and y is not in T. Moving the
+representative toward that core endpoint by delta shortens the path by
+delta. The triangle inequality shows that the new path still has the
+globally shortest length. The same holds for the opposite run. Therefore
+all pairs between distinct runs or external active vertices remain
+visible after adding any eligible optional vertices nearer to their
+respective core endpoints. Pairs with T are valid by prefiltering. This
+statement does not assume visibility to an extra unselected parent; that
+condition is handled separately below.
+
+For a single active run, retain its two extremes (or one for a
+singleton) as in v0.10. To combine run types, first expand all ordinary
+interval hulls using the v0.10 hull lemma with the other forced
+representatives fixed. Then expand the paired tails one at a time, using
+the outside-vertex argument and same-run argument above. Every resulting
+configuration is internally valid. Conversely every valid configuration
+has a unique choice of component and representatives and is covered.
+Core active vertices are represented individually, with a constant
+number of flags. Empty X is enumerated once.
+
+\subsubsection{Positive parent flags}\label{positive-parent-flags}
+
+Fix T. A valid internal class is specified by forced set R and optional
+set Y, disjoint and excluding p.~Its weight prefactor W is the product
+of selected child weights z\_t and forced active weights u\_r. If p
+belongs to T, the A contribution is \(W\prod_{y\in Y}(1+u_y)\).
+Otherwise classify each eligible vertex as good iff V\_T(p,y) holds. If
+some t in T or r in R fails visibility to p, the whole class is D.
+Otherwise define G=product\_\{good y in Y\}(1+u\_y), N=sum\_\{nonempty J
+subset bad Y\} product\_\{y in J\}u\_y. Compute N by the recurrence
+N'=N+u+Nu starting from zero. The B contribution is WG; the D
+contribution is WGN. This partitions the internally valid class, without
+subtraction, even if visibility of an optional point to p differs from
+its representative. For multiple optional intervals use the
+concatenation rule \(N=N_1+N_2+N_1N_2\). In particular all operations
+are positive over a free commutative semiring.
+
+\subsubsection{Size bounds}\label{size-bounds}
+
+On a theta, \textbar T\textbar\textless=4 as in v0.10. For each fixed T
+and component, each of the three subdivided paths needs at most two
+representative coordinates: empty, a single active run with two
+extremes, or two active runs with one farthest representative each.
+Hence O(q\^{}6) classes per T, O(q\^{}10) total. On general fixed K,
+\textbar T\textbar\textless=k+2e: if no path has three internal selected
+vertices, count at most two per edge plus core vertices. If some path
+has three, the middle selected vertex cannot reach a selected endpoint
+outside that path interior without crossing a selected vertex; hence all
+T lie there and \textbar T\textbar\textless=3\textless=k+2e. Four
+internal selected vertices on one edge are impossible by v0.10. Each of
+e paths needs at most two coordinates, yielding O(q\^{}(2e)) classes per
+T and O(q\^{}(k+4e)) total. Components and core flags are constant for
+fixed K. Precompute all shortest distances with traversal of T forbidden
+internally by q BFS runs on O(q) edges, O(q\^{}2) per T. For each T and
+parent, interval products for eligible optional vertices, good products,
+and nonempty bad products are precomputed in O(q\^{}2) arithmetic gates
+using interval extension, treating skipped vertices as neutral. Each
+class uses a bounded number of these interval entries, constant-time
+distance-table tests on its bounded number of representatives, and O(1)
+gates for fixed K. The O(q\^{}2) preprocessing per T is dominated by the
+class upper bound (e\textgreater=1). Enumeration and circuit
+construction satisfy the same claimed upper bounds. These are upper
+bounds, not tight bounds or FPT in k+e. The verification oracle
+deliberately expands optional products and lists, so is not the
+optimized implementation of the theoretical complexity.
+
+\subsubsection{Consequences}\label{consequences}
+
+Positive transfer composes with v0.9 clique/cycle transfer and vertex
+recurrence. Mixed clique/cycle/theta block graphs have circuit size
+O(n+sum\_theta q\^{}10) with graph input cost O(n+m) additionally. Fixed
+core subdivisions have the corresponding O(q\^{}(k+4e)) local bound. No
+change to v0.9 linear clique/cycle results. Max-plus and differentiation
+consequences follow conditionally on the earlier circuit results. No new
+novelty claim.
+
+\subsection{4.3 Cross-path intervals and positive tensor aggregation
+(v0.12)}\label{cross-path-intervals-and-positive-tensor-aggregation-v0.12}
+
+\subsubsection{Cross-path interval
+lemma}\label{cross-path-interval-lemma}
+
+Fix T, the independent selected obstacles satisfying the v0.11 internal
+visibility requirement. Let x be a nonselected representative on a
+different subdivided edge than the internal nonselected vertex y at
+coordinate j of path P of length L with endpoints s,t. Write d for
+original distances, e for distances forbidding internal T. Every path
+from x to y enters P through s or t. Consequently
+d(x,y)=min(d(x,s)+j,d(x,t)+L-j); concatenating shortest walks
+establishes the upper bound even if a walk repeats vertices, and the
+last entry establishes the lower bound. The corresponding minimum for e
+uses only endpoints not in T with a T-free segment to y. Equality
+e(x,y)=d(x,y) holds iff at least one usable end has e(x,end)=d(x,end)
+and its original route length is a minimum of the original two.
+Necessity follows by taking the last entrance on a shortest avoiding
+path and comparing its two segment lengths with the original distances;
+sufficiency follows by concatenation, whose length equals d and so it is
+a shortest path. For s the condition is 2j\textless=L+d(x,t)-d(x,s),
+intersected with the T-free prefix; for t the reversed inequality and
+T-free suffix apply. The set of permitted coordinates is thus a union of
+at most two intervals. Multiple fixed x give a constant number of
+intervals when the number of representatives is bounded. Missing
+coordinate 0 is always allowed; actual internal coordinates are 1..L-1.
+T and parent eligibility are handled before cross-path testing. This
+applies even when one endpoint is selected (that endpoint is unusable).
+
+\subsubsection{Theta circuit}\label{theta-circuit}
+
+Use the v0.11 disjoint class decomposition (paired-tail compression,
+with at most two representative coordinates per path), and its
+\textbar T\textbar\textless=4 bound. For each T, compute original and
+T-avoiding distances, eligibility, components, and good-parent flags.
+Handle empty X once outside the component sum. For a component C of H-T,
+fix the subset F of eligible active core poles, at most four choices,
+rejecting incompatible pairs. For each of the three paths enumerate its
+O(q\^{}2) disjoint local class options. Their forced representative sets
+must be visible internally and to F. Each option has its unique sorted
+pair of forced coordinates padded with zeros at the end; optional
+vertices are uniquely determined by the class (ordinary interval or two
+tails). T eligibility already ensures visibility to all T. By v0.11,
+testing the forced representatives suffices for internal visibility of
+the class; optional vertices are handled without additional cross-path
+checks. This statement uses v0.11's separate good-parent flags; no
+assumption of parent visibility for optional vertices is made.
+
+Use a four-component weight indexed by two Boolean flags: X nonempty,
+and some active vertex not visible to p.~Add componentwise, multiply by
+summing products whose flags have bitwise OR equal to the output flag.
+This is a positive commutative semiring (associative OR convolution);
+the flag of a forced or included optional vertex is set according to its
+eligibility and parent visibility. Optional factors use 1+u\_v with the
+two terms placed in their appropriate flag components. Multiply core,
+path and selected T weights only on disjoint vertex supports. When p
+belongs to T take all nonempty-X components into A; otherwise if T
+itself has a parent-visibility failure take all into D, else split into
+B and D by the bad-parent flag. Empty X was handled once separately, so
+no component or all-empty duplication. A includes the parent in T but
+never its weight, and B/D exclude it; child configuration must be
+nonempty.
+
+Split paths into one left path and two right paths. Enumerate all pairs
+of right path options, O(q\^{}4), rejecting incompatible forced
+representatives. Store the product of their flag weights at their unique
+four-coordinate tuple; an absent entry is zero. No duplicate tuple for
+fixed C,F,T. Build a tensor product of four ordinary binary segment
+trees, with each coordinate size rounded to a power of two. Each entry
+is the sum of weights over the product of its four dyadic intervals;
+construct bottom-up one axis at a time by adding disjoint child entries.
+The number of entries and arithmetic operations is O(q\^{}4), since each
+coordinate tree has O(q) nodes. No subtraction and no division. For each
+left option, intersect the permitted intervals from each of its at most
+two forced coordinates for each right coordinate, including the missing
+coordinate. The resulting cross-path acceptance domain is a product of
+four bounded unions of disjoint intervals. Decompose each interval into
+O(log q) disjoint dyadic intervals. The query sums O(log\^{}4 q) tensor
+entries over a disjoint cover, hence counts exactly all compatible right
+options once. Multiply with the left and core flag weights and
+accumulate. The selected T weight is included once in each accepted
+contribution. This proves the same polynomial as v0.11 over the free
+commutative semiring; disjointness is essential.
+
+\subsubsection{Complexity}\label{complexity}
+
+For fixed T, C and core flags the right grid construction takes
+O(q\^{}4) operations, including O(q\^{}2) per-path option generation
+with precomputed interval products (even direct option weight evaluation
+O(q\^{}3) is dominated). Each left option query uses O(log\^{}4 q)
+operations; O(q\^{}2 log\^{}4 q)=O(q\^{}4). Cross-path interval
+endpoints may be obtained analytically or by scanning O(q) coordinates
+per left option as in the verifier, total O(q\^{}3). Distances and
+prefiltering cost O(q\^{}2) per T because theta is sparse. The number of
+components is bounded by a constant since theta has degree at most 3 and
+\textbar T\textbar\textless=4; core flags also constant. There are
+O(q\^{}4) choices of T. Thus local positive circuit size and uniform
+construction cost O(q\^{}8), an improvement on v0.11's O(q\^{}10), with
+separate input costs. Per-T tensor workspace O(q\^{}4) for numerical
+evaluation; retaining the complete circuit can take O(q\^{}8). These are
+arithmetic/elementary graph operation upper bounds, not bit complexity,
+lower bounds or measured performance claims. Prior clique/cycle transfer
+remains unchanged. Mixed blocks have size O(N+sum\_theta q\^{}8),
+conditional on the earlier composition. Max-plus and differentiation
+consequences apply to this positive circuit, but the present verifier
+does not implement the optimized max-plus/gradient construction.
+
+\subsection{4.4 Obstacle ports and projection windows
+(v0.13)}\label{obstacle-ports-and-projection-windows-v0.13}
+
+\subsubsection{Single-port obstacle lemma (arbitrary
+graph)}\label{single-port-obstacle-lemma-arbitrary-graph}
+
+Let H be a connected simple unweighted graph, T a selected obstacle set,
+and C a component of H-T. Define E\_C as the vertices of C having a
+shortest path to every t in T with interior disjoint from T. Call t
+single-port relative to C if \textbar N(t) intersect C\textbar=1.
+For x,y in E\_C no shortest x-y path meeting T can have a single-port t
+as its first or last T vertex. If t is first, the prefix enters t from
+its unique neighbor a in C. Since y is eligible, there exists a shortest
+t-y path avoiding internal T, entirely in C after its first edge t-a.
+Replace the original suffix by this path. The resulting equal-length
+walk contains a-t-a, whose deletion contradicts minimality. Reverse x,y
+for the last T vertex. If all t are single-port, all shortest paths
+between eligible vertices avoid T. If exactly one t is multiport, any
+shortest path meeting T must meet this t both first and last. A shortest
+path is simple, so no other T is visited. Original distance for eligible
+pairs equals distance in the induced graph C+t.
+
+\subsubsection{Theta classification for
+\textbar T\textbar\textgreater=3}\label{theta-classification-for-t3}
+
+Use the prior \textbar T\textbar\textless=4 bound. A component C with
+E\_C nonempty must contain at least one pole: otherwise it would be an
+internal interval of one path with at most two adjacent vertices in T. If C contains one
+pole, each path contributes at most one internal T adjacent to C (the
+first from that pole), with one port. If the other pole is unselected,
+all T are single-port. If the other pole is selected, at least two
+distinct paths contain internal T; that pole can meet C only along
+intact paths, at most one, so all T are again single-port. If C contains
+both poles, at least one path is intact; each cut path contains at most
+two T, since a middle T would have no neighbor in C. Thus with
+\textbar T\textbar\textgreater=3 exactly two paths are cut with
+occupancies (2,1) or (2,2). In the latter case all T are single-port; in
+the former the singleton is the sole two-port T, and C is a tree (the
+intact path plus tails attached to its poles). This includes a
+length-one pole edge.
+
+\subsubsection{Projection window}\label{projection-window}
+
+For the unique two-port t let a,b be its neighbors in C and d=d\_C(a,b).
+C+t is a cycle of length d+2 with trees attached. Let pi(x) be the
+projection onto the tree a-b path, measured from a. For different
+projections, distances in C+t are the two off-path distances plus the
+shorter of the two cycle arcs; the T-free distance uses the tree arc.
+For identical projections, the tree route is already shortest; going
+around a cycle cannot improve it. By the single-port lemma original
+distances between eligible vertices equal those in C+t. Therefore
+visibility is equivalent to
+\textbar pi(x)-pi(y)\textbar\textless=floor((d+2)/2). A valid X has
+projection diameter at most this threshold.
+
+\subsection{4.5 Individual-obstacle reduction and the final theta bound
+(v0.14)}\label{individual-obstacle-reduction-and-the-final-theta-bound-v0.14}
+
+\subsubsection{General individual-obstacle
+lemma}\label{general-individual-obstacle-lemma}
+
+Let H be a connected simple unweighted graph, T a selected obstacle set,
+C a component of H-T. Define E\_C as vertices of C having a shortest
+path to every t in T with interior disjoint from T. For x,y in E\_C,
+\[d_H(x,y)=\min\bigl(d_C(x,y),\min_{t\in T}d_{H[C\cup\{t\}]}(x,y)\bigr).\]
+All terms are \textgreater= d\_H. If a shortest x-y path avoids T it
+lies in C. Otherwise take its last T vertex t. Replace the x-t prefix by
+an equally short T-avoiding path, which exists by eligibility and lies
+in C except for t. The original suffix also lies in C except for t. The
+concatenation has shortest possible length and is therefore a shortest
+path. This proves equality, including T empty by taking the inner
+minimum as infinity. This lemma uses no theta assumptions. If t has one
+neighbor in C then adding t cannot shorten any C distance. If C is a
+tree and t has exactly two neighbors a,b in C, adding t creates a cycle
+of length d\_C(a,b)+2. As in v0.13, letting pi\_t be the coordinate of
+the projection onto the unique a-b tree path, equality of C and C+t
+distances is equivalent to \textbar pi\_t(x)-pi\_t(y)\textbar{}
+\textless= floor((d\_C(a,b)+2)/2). Equal projections also satisfy the
+condition, since a cycle detour cannot shorten a tree route inside an
+attached component. Thus when all multiport obstacles have two neighbors
+and C is a tree, pair visibility is equivalent to simultaneous
+satisfaction of these one-dimensional conditions, one per multiport
+obstacle. In particular paths through several obstacles need not be
+analyzed separately.
+
+\subsubsection{Theta classification}\label{theta-classification}
+
+Use the Section 4.1 cap \textbar T\textbar\textless=4 and Section 4.4
+classification for r=\textbar T\textbar\textgreater=3, and only
+components with E\_C nonempty. Every t must have a neighbor in C. For
+r=2, a component containing neither pole is an internal path interval
+and all obstacles are single-port. If both poles belong to C, both
+selected vertices are internal. When they lie on the same path, each has
+one neighbor in C (the middle interval is separated); when on distinct
+paths, the remaining intact path joins the poles, the cut path tails
+attach to the poles, C is a tree and each selected vertex has two ports.
+If C contains one pole and the other pole is unselected, separating them
+would require a selected vertex on every pole path, impossible for r=2.
+If the other pole is selected, the second selected vertex is internal; C
+is a tree formed by the intact tails and the remaining tail on the cut
+path. The selected pole has two ports and the internal selected vertex
+has one port. Both poles selected is covered by the no-pole case. This
+reasoning also applies to a length-one path when present (its internal
+interval is empty). Consequently for r=2,3,4 the number of multiport
+obstacles is \textless=4-r, every multiport obstacle has two ports, and
+a component with a multiport obstacle is a tree. Components without a
+multiport obstacle need not be trees.
+
+\subsubsection{Disjoint positive window
+sum}\label{disjoint-positive-window-sum}
+
+Exclude p from active candidates V=E\_C-\{p\}. Use the inherited
+four-component OR flag semiring: f\_v is u\_v with nonempty-X flag and
+with bad-parent flag iff v cannot see p while avoiding internal T. For
+zero windows use product\_\{v in V\}(1+f\_v), retaining only nonempty-X
+terms. For k=1 or 2 windows, order V by (pi\_i(v), vertex ID) for each
+coordinate i. A nonempty valid X has a unique minimum vertex a\_i in
+each such order. Enumerate tuples (a\_1,\ldots,a\_k) in V\^{}k, set
+F=\{a\_1,\ldots,a\_k\}, and define R=\{v in V:
+(pi\_i(v),v)\textgreater=(pi\_i(a\_i),a\_i) and
+pi\_i(v)\textless=pi\_i(a\_i)+h\_i for every i\}. If F is not contained
+in R reject; otherwise contribute product\_\{v in F\} f\_v times
+product\_\{v in R-F\}(1+f\_v). These products have disjoint vertex
+supports. Every generated subset is valid in each window, has the
+prescribed minima, and every valid nonempty subset is generated exactly
+once. The same vertex may minimize both coordinates, in which case
+include it only once. This uses only addition and multiplication,
+including flag operations. Empty X is counted once per T outside the
+component sum. Multiply by the selected weights excluding p; classify
+into A if p belongs to T, otherwise B/D by the parent flag and
+visibility of T to p as in v0.13. All nonempty configurations are
+counted once in each applicable state. This gives O(q\^{}(k+1))
+operations for k=1,2, O(q) for k=0.
+
+\subsubsection{Complexity theorem}\label{complexity-theorem}
+
+For a theta block with q vertices, original distances cost O(q\^{}2)
+once. For fixed T with r\textgreater=2, only at most r+1 BFS rows
+(sources T union \{p\}) are required for eligibility, T validity and
+parent flags. T vertices may be reached but not expanded unless they are
+the source. Distances are symmetric. These rows, components and tree
+projections cost O(q) per T because the graph is sparse and r is
+bounded. There are constantly many components. For r=2 use at most two
+windows, O(q\^{}3) per T; r=3 at most one, O(q\^{}2); r=4 zero, O(q).
+Thus each of these three branches costs at most O(q\^{}5). For r=0,1
+retain v0.12 per-T O(q\^{}4) positive tensor transfer, costing O(q\^{}5)
+overall. Therefore the full theta local positive arithmetic circuit and
+uniform construction have O(q\^{}5) size/cost, conditional on the
+inherited cap and low-T transfer proof. Mixed clique/cycle/theta blocks
+have O(N+sum\_theta q\^{}5) circuit size with O(N+M) input costs in
+addition. Arithmetic/basic graph operations only, not bit complexity,
+lower bounds or measured speedup. Max-plus and reverse-mode consequences
+are inherited, not newly tested. The verifier's optional pair check runs
+additional BFS rows not needed in production and is not part of the
+complexity claim.
+
+\section{5. Module substitution and hybrid decomposition
+(v0.15--v0.16)}\label{module-substitution-and-hybrid-decomposition-v0.15v0.16}
+
+\subsection{5.1 Exact module substitution and modular
+width}\label{exact-module-substitution-and-modular-width}
+
+\subsubsection{Definitions}\label{definitions}
+
+All graphs are finite simple unweighted graphs. A pair in an IMV set
+must be joined by a shortest path with no selected internal vertex;
+disconnected pairs do not qualify. Empty and singleton sets qualify. Let
+G=Q{[}H\_1,\ldots,H\_k{]} be substitution of nonempty vertex-disjoint
+graphs H\_i for the vertices of Q: insert all edges across adjacent
+modules and none across nonadjacent modules. Let Q be connected,
+k\textgreater=2. For a set S let S\_i=S intersect V(H\_i), A=\{i:S\_i
+nonempty\}, T=\{i:S\_i=V(H\_i)\}. A includes T.
+
+\subsubsection{Theorem: exact substitution
+criterion}\label{theorem-exact-substitution-criterion}
+
+S is IMV in G if and only if: (1) each S\_i is independent in H\_i and A
+is independent in Q; (2) for all distinct i,j in A, Q has a shortest i-j
+path whose internal vertices avoid T. Equivalently d\_\{Q-(T minus
+\{i,j\})\}(i,j)=d\_Q(i,j), with unreachable distance infinity. Proof:
+independence is precisely (1). For x,y in a single S\_i, if distinct
+then nonadjacent. Since Q connected and k\textgreater=2, module i has a
+neighboring module, wholly unselected by (1). Any vertex of that module
+gives a length-two path, shortest because x,y nonadjacent. For different
+modules i,j, distances in G equal distances in Q: any G path projects to
+a quotient walk after consecutive identical indices are compressed, so
+its length is at least d\_Q; every quotient shortest path lifts via
+arbitrary representatives. In fact a shortest G path between different
+modules cannot include an edge within a module or a repeated projected
+index, since compression or cycle erasure would yield a shorter quotient
+walk. Thus every internal module on a shortest path avoiding S must
+contain an unselected representative, i.e.~cannot belong to T.
+Conversely every shortest quotient path with interior outside T lifts
+via an unselected representative in each internal module. Endpoints can
+be the prescribed selected vertices. This proves both directions. Full
+state is possible only for an edgeless module. The condition checks the
+whole active set A with only T as forbidden interior; it is not the
+usual IMV condition on A unless A=T.
+
+\subsubsection{Positive counting
+formula}\label{positive-counting-formula}
+
+Use vertex variables z\_v. Let J\_i be the polynomial of all NONEMPTY
+independent subsets of H\_i, P\_i that of proper nonempty independent
+subsets, F\_i the full-set monomial if H\_i edgeless and 0 otherwise.
+J\_i=P\_i+F\_i; no subtraction is needed to construct these states. For
+state vector sigma in \{0,P,F\}\^{}k let A=\{i:sigma\_i !=0\},
+T=\{i:sigma\_i=F\}. Sum only profiles satisfying the criterion, with A
+nonempty. The nonempty IMV polynomial is sum\_sigma
+product\_\{i:sigma\_i=P\}P\_i product\_\{i:sigma\_i=F\}F\_i. Empty set
+adds 1. The nonempty independence polynomial J is the same sum with the
+quotient path test omitted. The profile families partition sets, and
+products use disjoint vertex supports, so no coefficient duplication
+occurs. For connected quotient with k\textgreater=2, G has an edge, so
+parent full state F=0, parent proper state P=J. For a singleton leaf
+F=J=z\_v, P=0, nonempty IMV=z\_v.
+
+For complete quotient, A has at most one element, so nonempty
+IMV=J=sum\_i J\_i, P=J, F=0. For edgeless quotient the graph is a
+disjoint union; nonempty IMV=sum\_i nonempty IMV(H\_i) because selected
+pairs in distinct children cannot be connected. Independence states of
+the union are built by folding children with states E=1 (empty), P
+(proper nonempty), F (full independent). For two nonempty disjoint
+children/parts: F'=F\_left F\_right,
+P'=P\_left(1+P\_right+F\_right)+F\_left(1+P\_right)+(P\_right+F\_right),
+E'=1. The cases are disjoint: left proper, left full with right not
+full, or left empty with right nonempty. This works even if either full
+state is zero. J=P+F. Arbitrary disconnected quotient may be handled by
+decomposing into connected components first, but the canonical modular
+decomposition only needs edgeless, complete, and connected prime
+quotients.
+
+\subsubsection{Modular-width theorem}\label{modular-width-theorem}
+
+Given a modular decomposition tree, treat union and join nodes with the
+positive formulas above in O(k) gates for arity k. At a prime node of
+arity k, enumerate 3\^{}k profiles, test independence and all pair
+distances by BFS from active sources with full selected modules reached
+but not expanded except as source. O(k\^{}3) graph operations per
+profile and O(k) gates per accepted product/sum. Precompute quotient
+distances once. For w=max(2, largest prime arity), the entire tree has
+sum of internal arities \textless=2n-2 (no unary nodes). Thus gate count
+O(n 3\^{}w), construction cost O(n w\^{}2 3\^{}w) basic graph/arithmetic
+operations given the decomposition; add known O(n+m) modular
+decomposition construction time. The result is FPT in modular width for
+arithmetic circuit size and construction, not a claim of linear bit
+cost. For integer unit weights, exact counts have O(n) bits, so the
+circuit can also be evaluated in FPT bit time with polynomial n factor.
+Cographs have no prime nodes, yielding O(n) positive circuit size.
+Reverse-mode partial derivatives and max-plus evaluation follow for the
+positive circuit; reconstruct an optimal set by traversing chosen sum
+branches and both product inputs, skipping constant-only subcircuits.
+Each nonconstant selected product branch has disjoint support; to claim
+linear gate-time traceback, retain a visited flag for gates (nonconstant
+repeated occurrence in an optimal parse is impossible by
+decomposability), and avoid exponential expansion of constant-only
+subcircuits. No bit-complexity or implementation benchmark beyond finite
+verification is claimed. This theorem is an alternative structural
+decomposition, not a reduction of the v0.14 theta bound and not yet a
+unified block/module circuit.
+
+\subsubsection{Sharp state distinction}\label{sharp-state-distinction}
+
+Take Q=P5 on indices 0..4, A=\{0,2,4\}. Singleton modules give T=A and
+the 0-4 geodesic is blocked by 2. Replace center module by two
+independent vertices and select only one: the unselected center vertex
+restores the geodesic, so the same active profile A is now valid.
+Selecting both center vertices blocks it again. Hence merging proper and
+full selected states is unsound for this interface. This is not a global
+minimal-state lower bound.
+
+\subsection{5.2 Block/module hybrid with partial and full selected
+ports}\label{blockmodule-hybrid-with-partial-and-full-selected-ports}
+
+\subsubsection{Weighted quotient
+problem}\label{weighted-quotient-problem}
+
+For a connected quotient Q with at least two vertices, substitute
+nonempty graphs H\_i. Use p\_i for the proper nonempty independent-set
+polynomial of H\_i and f\_i for its full-set monomial if edgeless, zero
+otherwise. The v0.15 lifting proof shows that a profile has validity
+precisely when selected ports (partial or full) form an independent set
+and every pair of selected ports has a shortest quotient path avoiding
+full ports internally. Within a module selected vertices can use an
+unselected neighbor module and a length-two path. Thus internal IMV
+polynomials of H\_i are not needed at a connected substitution node;
+independence states are needed. All weights have disjoint supports
+across modules. The empty profile has weight 1. Disconnected quotient
+union nodes are handled separately by v0.15.
+
+\subsubsection{Rooted incidence tree and four vertex
+states}\label{rooted-incidence-tree-and-four-vertex-states}
+
+Use the incidence tree containing all vertices and all blocks (bridges
+count as two-vertex blocks). Distances between different incident
+branches add through the attachment vertex. A shortest path between two
+vertices of the same block stays in that block, since an excursion would
+return through the same cut vertex and be longer. Root the tree at a
+vertex r.
+
+A valid profile in a vertex subtree is open when every selected port can
+reach the root by a geodesic avoiding full ports internally and the root
+is not full, or when the root is full and the only selected port is the
+root itself. Equivalently an additional external target beyond the root,
+which does not impose any new adjacency restriction within the subtree,
+can see every selected port. (This is a formal boundary test; the extra
+target need not be an actual vertex of Q.) The four disjoint nonempty
+states are U (open, root unselected), P (open, root partial), F (root
+alone full), D (valid but not open). Empty is an additional state of
+weight 1. In D, either a descendant is unable to reach the attachment,
+or the root is full with some other selected port. No D profile can
+combine with a selected port outside the subtree, since every such
+geodesic must traverse the attachment. At a block subtree the parent
+port's module is not owned by the subtree. Define nonempty B (valid when
+parent is a virtual active unselected target), E (valid when parent is
+partial selected), A (valid when parent is full selected), D (internally
+valid, not B). E and A are subfamilies of B, not disjoint from B; D and
+B partition internally valid nonempty profiles. For E and A the parent
+weight is not included and the parent's role is tested for independence
+as well as visibility.
+
+At a vertex with child blocks b, U = nonempty product(1+B\_b), P = p\_v
+product(1+E\_b), F = f\_v, D = sum D\_b + f\_v sum A\_b. The first means
+the sum of nonempty choices of child blocks, implemented by N'=N+(1+N)B
+with initial N=0. If root inactive, all nonempty branches must be B to
+be open. Any closed child must stand alone, since any selection in
+another branch requires visibility to the attachment. With root partial,
+each selected branch must be compatible with a selected root and may
+combine with any other such branch: crossing the root is allowed, so E
+suffices. With root full, any two nonempty distinct branches would have
+their geodesics blocked internally at root, so at most one branch can be
+used, with A guaranteeing root selection and internal pair constraints.
+Root alone is F; root plus a branch is closed. These are exhaustive
+disjoint cases.
+
+\subsubsection{Block transfer}\label{block-transfer}
+
+For block H with parent p, every child vertex i independently has empty,
+U\_i, P\_i or F\_i option, excluding D\_i. Let X be all nonempty child
+ports, L the selected ports P/F and T the full ports F. For each
+profile, test independence on L and for all distinct a,b in X test
+d\_\{H-(T minus \{a,b\})\}(a,b)=d\_H(a,b). An active port represents
+either a selected port itself or an open descendant. A geodesic between
+selections in different subtrees must traverse the corresponding ports.
+A full port is only selected itself (F), never an open descendant; thus
+the endpoints exemption is sound. A partial port can be traversed even
+with selected descendants. Concatenating the geodesics inside the
+incident subtrees and the block gives a geodesic by the
+distance-addition property. Adjacency between different child subtrees
+is possible only between selected ports adjacent in H. This proves both
+directions of the local test. Classify valid nonempty profiles by
+redoing it with p virtual active unselected (B), partial selected (E),
+full selected (A), or by failure of the virtual test (D). A closed child
+vertex state must propagate by itself into D, because no external
+selected port can be joined to that child. Add sum\_i D\_i to D; no
+other term involving D\_i is allowed. Products for different child
+vertices have disjoint supports; each profile has a unique selection of
+states. This proves exactness by postorder induction. Final nonempty IMV
+polynomial at r is U+P+F+D. Add 1 for empty.
+
+\subsubsection{Complete blocks and arbitrary bounded
+blocks}\label{complete-blocks-and-arbitrary-bounded-blocks}
+
+For a clique, all distinct ports have distance one. At most one actual
+selected child port is allowed, while any number of U ports are allowed.
+Put W\_i=P\_i+F\_i. With no selected child port, nonempty
+product(1+U\_i)=N; with one selected child port, S=sum\_i W\_i
+product\_\{j!=i\}(1+U\_j). Then B=N+S, E=A=N, local D=0. Closed children
+still propagate separately. Compute N and S by folding prefix product
+L=1+N: S'=S(1+U\_i)+L W\_i; N'=N+L U\_i. Linear arithmetic circuit. This
+formula also handles bridges. For a nonclique block of size q, enumerate
+4\^{}(q-1) profiles and test four parent roles by BFS: at most q source
+BFS per role, O(q\^{}3) basic graph operations per profile in dense
+worst case. Each accepted product requires O(q) gates; sums add a
+constant factor. Thus O(q4\^{}q) gates and O(q\^{}3 4\^{}q) construction
+operations. All decisions depend on the block topology and profile only,
+not on weights. Zero and negative weights are allowed in ring
+evaluations; semiring interpretation remains valid.
+
+\subsubsection{Independence states for recursive
+substitution}\label{independence-states-for-recursive-substitution}
+
+At a connected quotient node the resulting graph contains an edge, so
+f=0, p=J (nonempty independence polynomial). Compute J independently on
+the same rooted incidence tree. Vertex N is nonempty inactive root, Y
+selected root; block unrestricted nonempty H\_0 and
+parent-selected-compatible nonempty H\_1. Vertex N=nonempty
+product(1+H\_0), Y=(p\_v+f\_v)product(1+H\_1). A block enumerates three
+options empty,N,Y at each child port, checks independence of Y ports,
+and for H\_1 also forbids adjacency to parent. Clique folds use the same
+N,S formulas with U=N\_i,W=Y\_i, H\_0=N+S,H\_1=N. Root J=N+Y. At a
+disjoint union node, nonempty IMV is the sum of child nonempty IMV
+polynomials. Fold independence states of disjoint nonempty parts
+(p,f),(q,g) by f'=fg, p'=p(1+q+g)+f(1+q)+(q+g). The cases are disjoint.
+Leaves p=0,f=z,nonempty IMV=z. Hence bottom-up all needed states are
+available, including disconnected modules. Complete quotient handled as
+one clique.
+
+\subsubsection{Hybrid parameter and
+bounds}\label{hybrid-parameter-and-bounds}
+
+Use canonical modular decomposition (union, join, connected prime
+quotients) with no unary nodes. Define b=max(2, maximum size of any
+nonclique block in any connected quotient). Sum of quotient arities is
+O(n); for a connected quotient with k vertices, sum of block
+sizes=k+\#blocks-1\textless=2k-2. Therefore total gates O(n4\^{}b),
+construction O(nb\^{}2 4\^{}b+n+m) basic graph/arithmetic operations
+using standard linear-time modular decomposition and block decomposition
+and access to quotient edge lists. Each quotient edge can be charged to
+an original edge between the corresponding children, whose least common
+ancestor is that quotient node, so total quotient edge list size
+\textless=m. Clique detection uses block edge counts. In particular if
+all connected quotients are block graphs the circuit has O(n) gates and
+construction O(n+m). Reverse-mode differentiation and max-plus
+evaluation require linear time in circuit size; positive squarefree
+supports permit optimal-set traceback using winning branches, skipping
+constant-only subcircuits. No claim of linear bit complexity. Unit
+weights have at most n+1 output bits and intermediate profile
+polynomials have coefficients at most 1, yielding FPT bit complexity
+with a polynomial n factor. We have not extended the v0.9 linear cycle
+transfer to partial-selected ports; large cycles remain subject to
+generic bound in this theorem. The older ordinary IMV result for cycles
+is separate.
+
+\subsubsection{Separation from the two prior parameter
+bounds}\label{separation-from-the-two-prior-parameter-bounds}
+
+For k\textgreater=4, let G\_k=P\_k{[}I\_2,\ldots,I\_2{]}, where every
+path vertex is replaced by two independent vertices. P\_k is prime: a
+proper nontrivial module has an outside neighbor by connectedness, so
+its size is at most two by the degree bound. A pair with a common
+outside neighbor must be its two path neighbors; at least one has
+another outside neighbor for k\textgreater=4, contradiction. Hence by
+the standard uniqueness of modular decomposition, the top prime quotient
+is P\_k and the maximal proper strong modules are the two-vertex fibers
+(the standard substitution construction for prime quotient). Modular
+width is k. Removing any single vertex of G\_k leaves all fibers
+nonempty and all neighboring-fiber complete bipartite connections, so
+the graph remains connected. Thus G\_k is a single nonclique block of
+size 2k. The hybrid parameter b=2 because path blocks are bridges and
+fibers are edgeless union nodes. The new circuit bound is O(k), whereas
+the v0.15 modular-width and v0.6 original-block-size bounds are not
+linear guarantees for this family. This does not establish lower bounds
+on other algorithms.
+
+\section{6. Split interfaces and distance-hereditary graphs
+(v0.17)}\label{split-interfaces-and-distance-hereditary-graphs-v0.17}
+
+\textbf{Theorem 6.1.} Given a connected-label graph-labelled tree with
+labels of size at most \(w\), the independent mutual-visibility
+enumerator has a positive circuit of size \(O(n64^{w-1})\) for
+\(w\ge3\). The same bound can use the largest prime label size, with a
+minimum value of 3, by refining clique and star labels. For
+distance-hereditary graphs the resulting bound is linear. The input is a
+supplied split tree; no general decomposition recognizer is implemented
+here.
+
+\subsubsection{Interface}\label{interface}
+
+For a subtree let H be its induced graph on leaves, F its nonempty
+frontier (leaves accessible to the parent port), H+ the graph adding a
+marker adjacent exactly to F. H+ is connected by induction. For
+independent S in H use six bits (s,f,u,a,b0,b1): S nonempty, F
+intersects S, F minus S nonempty, all x in S reach F along a shortest H
+path avoiding S minus \{x\} (including its frontier endpoint), and all
+selected pairs have geodesics in H+ avoiding other selected vertices
+with marker forbidden (b0) or allowed (b1). The baseline for both b bits
+is always H+ distance. Distance to F uses H. Empty universal predicates
+are true. Store sum of monomials for each state. Never discard a state
+merely because b0 is false. Leaf states are (0,0,1,1,1,1) of weight 1
+and (1,1,0,1,1,1) of weight z\_v.
+
+\subsubsection{Transition}\label{transition}
+
+Subtree children (H\_i,F\_i) join F\_i and F\_j completely iff ij is a
+label edge. F=union of F\_i over i adjacent to p.~Given tuple of child
+states, let J=\{i:s\_i\}, U=\{i:u\_i\}. Reject iff adjacent child ports
+both have f=1. The first three parent bits are OR\_i s\_i,
+OR\_\{i\textasciitilde p\} f\_i, OR\_\{i\textasciitilde p\} u\_i.
+
+The access bit is true iff each i in J has a\_i true and d\_\{L{[}U
+union \{i,p\}{]}\}(i,p)=d\_L(i,p). Here L includes p, and p is the
+terminal in this test.
+
+For e=0,1 let W\_e=U union (\{p\} if e=1 else empty). The bit b\_e is
+true iff both conditions hold: 1. For every child i, b\_\{i,t\_i\}=true,
+where t\_i=1 iff i has a neighbor in W\_e. 2. For every distinct i,j in
+J, a\_i and a\_j are true and d\_\{L{[}W\_e union
+\{i,j\}{]}\}(i,j)=d\_L(i,j). Multiply child weights and add to the
+uniquely determined parent state. No subtraction, no double counting.
+Distances in disconnected restrictions are infinity; baseline distances
+are finite.
+
+\subsubsection{Proof of transition}\label{proof-of-transition}
+
+Every inter-child edge joins two frontier vertices. A path between
+vertices in different children must reach the first frontier, traverse a
+walk in L, and leave the last frontier. In a shortest path the label
+walk can be chosen simple: revisiting a label only increases length
+because every external neighbor of a frontier vertex is adjacent to
+every vertex of that frontier. Therefore baseline cross distance is
+d\_\{H\_i\}(x,F\_i)+d\_L(i,j)+d\_\{H\_j\}(y,F\_j). The bound is achieved
+by independently shortest frontier paths and a single frontier vertex at
+every intermediate label. Avoiding the other selected vertices preserves
+this distance iff endpoint frontier access is preserved and a shortest
+label path exists whose internal children have an unselected frontier
+vertex, and whose internal marker is permitted. Requiring this for all
+cross pairs makes the universal access bits necessary (each selected
+child has a selected partner for each cross test) and sufficient. The
+same first-frontier argument with terminal p gives the access bit,
+subtracting the last marker edge conceptually from the distance (not in
+the circuit). For endpoints in a single child, a shortest path that
+leaves it can be replaced between its first exit and last reentry by a
+two-edge detour through any outside vertex adjacent to that frontier.
+Hence its baseline distance equals that in the child's augmented graph,
+and its allowed distance equals that in the augmented graph with the
+marker permitted exactly when an unselected outside neighbor exists,
+i.e.~t\_i=1. An unavailable marker does not change the baseline.
+Independence across children is exactly the frontier test. Each S
+decomposes uniquely into child sets, proving the circuit formula
+inductively. Root at a real leaf r; use its neighboring subtree table.
+The polynomial is sum of entries with b1=1 plus z\_r times sum of
+entries with b0=a=1 and f=0. This handles both possibilities for r and
+includes empty set. n=1 is 1+z\_r.
+
+\subsubsection{Complexity}\label{complexity-1}
+
+At most 64 states, k child ports per node, at most 64\^{}k tuples and
+O(k) arithmetic per tuple. If labels have size at most w, the sum of k
+is O(n) for a tree without degree-2 internal nodes; size O(n
+64\^{}(w-1)). Transition checking by BFS on label graphs is O(w\^{}3)
+per tuple, so construction with supplied decomposition O(n w\^{}3
+64\^{}w). Max-plus optimization and reverse differentiation apply to the
+positive circuit; no explicit optimized implementations tested here.
+Clique and star labels can be refined into ternary clique/star labels by
+split operations (clique joins or star joins); replacing each degree-d
+label uses O(d) nodes and preserves accessibility. Thus w can be taken
+as max(3, largest prime split bag size); distance-hereditary graphs have
+no prime labels and yield O(n) circuits from their split trees. This is
+an explicit arithmetic circuit construction, not a claim of novelty for
+abstract FPT counting or shortest-path logic.
+
+\section{7. Two-terminal interfaces: obstruction and exact compatibility
+(v0.18--v0.19)}\label{two-terminal-interfaces-obstruction-and-exact-compatibility-v0.18v0.19}
+
+\subsection{7.1 A lower bound on context-independent
+states}\label{a-lower-bound-on-context-independent-states}
+
+\subsubsection{Theorem A: unbounded context equivalence at a rank-two
+cut}\label{theorem-a-unbounded-context-equivalence-at-a-rank-two-cut}
+
+For m\textgreater=1 put L=4m+4. Fix the same path H=a\_0\ldots a\_L for
+all configurations. For 1\textless=i\textless=m mark
+S\_i=\{a\_i,a\_(L/2),a\_(L-i)\}. Attach a path of length R\textgreater=2
+between a\_0 and a\_L with new internal vertices, none selected. The
+resulting cycle has cut-rank 2 across the cut separating H and new
+vertices when R\textgreater=3; all test contexts below have
+R\textgreater=4. Its rank-width is at most 2: in a linear ordering
+around the cycle every prefix cut has at most two crossing edges, and
+singleton cuts have rank at most one; the corresponding caterpillar
+decomposition has width \textless=2. The three cyclic gaps are L/2-i,
+L/2-i, R+2i. Independence holds since every gap is \textgreater=2. For
+three selected cycle vertices, each pair has exactly one arc avoiding
+the third; it must be no longer than the complementary arc. The first
+two gaps always meet this condition. The third meets it iff
+R+2i\textless=L-2i, i.e.~R\textless=L-4i. Taking contexts R\_j=L-4j
+gives compatibility \(C_{ij}=1\) iff \(i\le j\). Thus the m x m matrix
+is upper triangular with unit diagonal, rank m over every field. Any
+context-independent deterministic state of marked H sufficient to decide
+acceptance must distinguish all m configurations, even for this fixed H.
+Any exact separated scalar factorization C\_ij=sum\_\{k=1\}\^{}d A\_ik
+B\_kj over a field must have d\textgreater=m. This includes a
+fixed-dimensional bilinear interface, not arbitrary algorithms,
+context-aware DP, or arbitrary encodings in unbounded-precision numbers.
+It does not rule out the previous cycle-specific linear circuit. The
+rank bound for the cut is 2, distinct from the real/field rank of the
+compatibility matrix. The theorem yields a linear lower bound on number
+of equivalence classes in \textbar V(H)\textbar, not on bits (which need
+only grow logarithmically for this family).
+
+\subsubsection{Theorem B: exact interval for a two-terminal internal
+selection}\label{theorem-b-exact-interval-for-a-two-terminal-internal-selection}
+
+Let H be connected, s,t distinct terminals. Attach any exterior graph K
+that meets H exactly in \{s,t\}, shares no edges with H and has a finite
+s-t distance R\textgreater=2 (so it does not add the edge st). All
+vertices of K other than s,t are unselected. Let S subset V(H) be
+independent. For x,y distinct in S, define H'=H-(S minus \{x,y\}) and
+\[\begin{aligned} a&=d_H(x,y),\\ b&=\min\{d_H(x,s)+d_H(t,y),d_H(x,t)+d_H(s,y)\},\\ A&=d_{H'}(x,y),\\ B&=\min\{d_{H'}(x,s)+d_{H'}(t,y),d_{H'}(x,t)+d_{H'}(s,y)\}.\end{aligned}\]
+Distances to deleted vertices or disconnected pairs are infinity. a,b
+finite, A\textgreater=a, B\textgreater=b. In the joined graph the
+unrestricted pair distance is min(a,b+R). A shortest simple path can
+leave H only at one terminal and reenter at the other, at most once;
+other excursions revisit a terminal and can be removed. Conversely
+concatenated shortest paths provide walks of the indicated lengths,
+giving the opposite bound. Similarly the restricted distance equals
+min(A,B+R); terminal deletion is handled by infinity. Equality holds for
+every R if A=a and B=b; iff R\textgreater=a-b if A=a and
+B\textgreater b; iff R\textless=a-b if A\textgreater a and B=b; never if
+both strict. Proof: compare the two minima, using monotonicity
+A\textgreater=a and B\textgreater=b. At equality of the two unrestricted
+alternatives either surviving alternative suffices. Intersect these
+pairwise intervals with R\textgreater=2. The result is an integer
+interval, possibly empty or unbounded. This is necessary and sufficient
+for S to be IMV in the joined graph because no exterior internal vertex
+is selected and no adjacency inside H is added. Thus one can replace
+every interior pair constraint, after computing it, by two integer
+bounds plus an infeasibility flag, independently of exterior size or
+topology. Bounds in a connected unweighted H with q vertices are O(q) in
+absolute magnitude (a\textless=q-1, b\textless=2(q-1)); positive lower
+and upper thresholds \textless=q-1. No claim of a linear construction of
+the interval for all S.
+
+\subsubsection{Corollary C: exterior distance
+damage}\label{corollary-c-exterior-distance-damage}
+
+If some interior vertices of K are selected, let R' be its s-t distance
+after deleting those selected vertices (terminals retained),
+R'\textgreater=R, possibly infinite. This result checks only visibility
+of pairs inside S, not global IMV of union. Restricted distance now
+min(A,B+R'). If R'=R use Theorem B. If R'\textgreater R then
+B+R'\textgreater b+R, so the only possible witness of equality is A=a
+and R\textgreater=a-b. Intersect over pairs. The exterior's effect on
+the internal pair constraints is determined by its original distance and
+one bit indicating whether this distance survives; the increased
+numerical distance is irrelevant. Cross-region pairs and external
+internal pairs remain separate obligations. Independence of S is assumed
+for this internal test; independence across the cut must be checked
+separately for the full union.
+
+\subsection{7.2 Exact compatibility
+signatures}\label{exact-compatibility-signatures}
+
+\subsubsection{Scope and notation}\label{scope-and-notation}
+
+All graphs are finite, simple, undirected and unweighted. Let connected
+graphs H and K meet exactly in two distinct vertices s,t (a shared edge
+st, if any, is allowed). G is their union; no additional edges are
+added. A marked set S is IMV if independent and for each distinct marked
+pair x,y its distance in \(G-(S\setminus\{x,y\})\) equals its original
+distance. Put S\_H=S intersect V(H), S\_K=S intersect V(K); terminal
+marks must agree. Distances to absent vertices or between disconnected
+vertices are infinity. A local signature includes an independence check.
+No cross interior adjacency is possible, so local independence on both
+sides suffices.
+
+\subsubsection{Theorem A: cross-pair formula and extremal
+compression}\label{theorem-a-cross-pair-formula-and-extremal-compression}
+
+For x in \(V(H)\setminus\{s,t\}\), y in \(V(K)\setminus\{s,t\}\),
+
+\[d_G(x,y)=\min\{d_H(x,s)+d_K(s,y),\ d_H(x,t)+d_K(t,y)\}.\] A simple
+shortest path encounters one or both terminals. If both, its segment
+between the two is entirely in one side; choose the first terminal as
+the split if this segment is in K, the second if in H. This gives the
+lower bound by one of the displayed sums. Conversely concatenation
+yields a walk of each finite displayed length, giving the upper bound.
+The same reasoning applies after deleting obstacles, allowing infinity.
+For cross selected pairs delete \(S_H\setminus\{x\}\) and
+\(S_K\setminus\{y\}\), respectively; marked terminals are then deleted
+on both sides. Write delta\_H(x)=d\_H(x,s)-d\_H(x,t), and let M\_H(x) be
+the set of terminals at which the restricted distance from x in
+\(H-(S_H\setminus\{x\})\) equals the original distance. Define delta\_K
+and M\_K likewise. Since each restricted term is at least its original
+term, a cross pair is visible iff \[\begin{aligned}
+&[s\in M_H(x)\cap M_K(y)\ \land\ \delta_H(x)+\delta_K(y)\le0]\\
+&\qquad\lor[t\in M_H(x)\cap M_K(y)\ \land\ \delta_H(x)+\delta_K(y)\ge0].
+\end{aligned}\]
+
+The mask classes N,S,T,B stand for empty,\{s\},\{t\},\{s,t\}. If either
+side has no selected interior vertex, there is no cross obligation.
+Otherwise N on either side makes compatibility fail. S/T or T/S also
+fail. S/S, S/B, B/S require the sum of deltas \textless=0, equivalent
+for the whole Cartesian product to the sum of the two maxima
+\textless=0. T/T, T/B, B/T require the sum of minima \textgreater=0. B/B
+is automatically true. Thus only four numerical extrema per side (max S,
+min T, min B, max B), with empty-class sentinels and the presence of N,
+suffice. Six comparisons plus presence tests suffice; none require
+access to individual vertex identities. Delta is bounded in absolute
+value by d\_H(s,t) by the triangle inequality.
+
+\subsubsection{Theorem B: full compatibility
+signature}\label{theorem-b-full-compatibility-signature}
+
+For each pair \(x,y\in S_H\), including any selected terminal, let
+
+\[\begin{aligned}a&=d_H(x,y),\\ b&=\min\{d_H(x,s)+d_H(t,y),\ d_H(x,t)+d_H(s,y)\}.\end{aligned}\]
+
+In \(H'=H-(S_H\setminus\{x,y\})\), let A,B be their restricted
+counterparts. Write \(R_K=d_K(s,t)\) and
+\(R'_K=d_{K-(S_K\setminus\{s,t\})}(s,t)\). A simple path between
+vertices of H either stays in H or makes exactly one excursion between
+distinct terminals. Concatenation gives the reverse bound, so its
+original and restricted distances are min(a,b+R\_K) and min(A,B+R'\_K).
+A blocked terminal gives B=infinity, even when R'\_K is finite. This
+argument also covers pairs that include one or both terminals and shared
+terminal edges. Let I\_H be the intersection over all selected pairs of
+the following intervals with the positive integer domain
+R\textgreater=1: all R if A=a,B=b; R\textgreater=a-b if
+A=a,B\textgreater b; R\textless=a-b if A\textgreater a,B=b; empty
+otherwise. Let J\_H be the empty interval if any pair has
+A\textgreater a, and otherwise the intersection of R\textgreater=a-b for
+all pairs with R\textgreater=1. Vacuous intersections equal all positive
+integers. Both rules follow from comparing the two minima with
+A\textgreater=a,B\textgreater=b. If R'\_K\textgreater R\_K,
+B+R'\_K\textgreater b+R\_K, so equality can be witnessed only by A=a
+with R\_K\textgreater=a-b. Consequently all pairs in S\_H are visible
+iff R\_K belongs to I\_H when R'\_K=R\_K, and to J\_H otherwise. Define
+R\_H and its preservation bit symmetrically. Checking S\_K uses the same
+rule. A terminal pair may occur in both sets of obligations, without
+affecting acceptance. The complete signature consists of the two
+terminal selection bits, local independence (reject if false), original
+terminal distance R\_H, its preservation bit, I\_H (two bounds), J\_H
+(one lower bound or empty sentinel), and the four cross extrema with
+empty sentinels and N presence. Two such signatures decide global IMV
+exactly by terminal consistency, both local tests, and Theorem A. The
+distance R\_H is fixed for a fixed piece H; finite thresholds and
+extrema have magnitude O(h), h=\textbar V(H)\textbar. Thus for fixed H
+there are O(h\^{}7) possible accepted-input signatures, including
+infeasible internal-visibility signatures (they may be rescued by the
+exterior). The cross extrema alone have O((R\_H+1)\^{}4) possibilities.
+This is an upper bound on interface types, not an optimal state count.
+
+\subsubsection{Theorem C: fewer BFS runs per marked
+set}\label{theorem-c-fewer-bfs-runs-per-marked-set}
+
+Let k=\textbar S\_H\textbar{} and m\_H=\textbar E(H)\textbar. For each x
+in S\_H, compute its unrestricted BFS distance row and one restricted
+BFS row \(D_x=d_{H-(S_H\setminus\{x\})}(x,\cdot)\). For a distinct y in
+S\_H, the restricted within-piece pair distance is A=min\_\{v adjacent
+to y\}(D\_x(v)+1), because a simple path ends at y and cannot use y
+earlier. Define \(B^*=\min\{D_x(s)+D_y(t),D_x(t)+D_y(s)\}\). Using
+\(B^*\) in place of \(B\) gives the same joined restricted minimum: any
+simple excursion must avoid the other selected endpoint in each side
+segment, since it is an endpoint of the entire path; conversely finite
+terms give admissible walks, from which cycles can be deleted.
+\(B^*\ge b\), so the interval rules above still apply. Terminal distance
+and its bit require only two additional BFS rows. Cross masks use these
+same rows. Computing all A values scans neighbor lists of the selected y
+for each x, at most O(k m\_H); other pair work O(k\^{}2). Total
+O((k+1)(h+m\_H)) graph operations, rather than a new BFS for every pair.
+No claim of subquadratic worst-case construction for dense or large
+selections.
+
+\subsubsection{Weighted aggregation}\label{weighted-aggregation}
+
+Given a table of local selections grouped by signatures with polynomial
+weight (product of selected vertex variables), take the product of
+compatible signature weights and sum over compatible pairs. Assign
+terminal weights to exactly one piece; the other uses weight 1 for
+selected terminals. There is a bijection between consistent pairs of
+local selections and global selections, and Theorem B accepts exactly
+the IMV selections. This is a subtraction-free exact counting formula at
+a single join. It does not prove that these signatures can be
+recursively updated from child signatures alone when the terminals
+change, nor that all local tables can be constructed in polynomial time.
+This single-join theorem does not itself establish a recursive
+polynomial algorithm; Section 8 supplies the additional representative
+argument.
+
+\section{8. Representative closure and the TTSP counting theorem
+(v0.20)}\label{representative-closure-and-the-ttsp-counting-theorem-v0.20}
+
+\textbf{Theorem 8.1.} For a supplied two-terminal series-parallel
+expression of \(L\) nodes representing a simple graph on \(n\) distinct
+vertices, the multivariate IMV enumerator has a positive circuit of size
+\(O(Ln^{14})\), constructible in \(O(Ln^{16})\) elementary graph and
+arithmetic operations. No equality of literal child-signature updates is
+required.
+
+\subsubsection{Scope}\label{scope-1}
+
+Graphs are finite simple undirected unweighted. An IMV set is
+independent and each pair of its vertices has a shortest path avoiding
+all other selected vertices. A two-terminal series-parallel (TTSP)
+expression starts with an edge with distinct terminals. Parallel
+composition identifies the corresponding terminals; series composition
+identifies the second terminal of the first factor with the first
+terminal of the second factor, retaining the two outer terminals. Pieces
+have disjoint interiors before identification. Repeated edges may be
+collapsed. An expression of L nodes is given as input. No claim here
+covers arbitrary treewidth-two graphs without such an expression.
+
+The sole mathematical prerequisite is the complete two-terminal
+compatibility theorem of Section 7.2 (v0.19). For a fixed connected
+piece H on h vertices, its signature \(\sigma_H(S)\) for an independent
+selection S has the two boundary marks, original terminal distance,
+preservation bit, internal interval endpoints, a lower threshold (or
+empty flag), and four cross extrema plus presence flags. There are
+O(h\^{}7) signatures for fixed H. Equality of signatures guarantees
+identical IMV acceptance when attached to \emph{any} connected
+two-terminal exterior with matching terminal marks. Incompatible
+terminal marks are excluded. Local nonindependence can never be repaired
+by adding edges or vertices.
+
+\subsubsection{Contextual equivalence is a
+congruence}\label{contextual-equivalence-is-a-congruence}
+
+Define \(S\sim_H S'\) when terminal marks agree and for every connected
+exterior K meeting H in exactly its two terminals, and every matching
+marked exterior T, the two unions are either both IMV or both not IMV.
+This is an equivalence relation. Equal v0.19 signatures imply
+\(\sim_H\), but the converse is neither needed nor asserted.
+
+Suppose H is a series or parallel composition of A,B. Let
+\(S_A\sim_A R_A\) and \(S_B\sim_B R_B\) with consistent marks on the
+identified vertices. Fix any connected exterior K of H and its selection
+T matching the outer terminal marks. When replacing A, regard the union
+of B and K as its exterior. In the parallel case it is connected and
+intersects A exactly in its two terminals. In the series case B and K
+share the outer terminal of B, so their union is connected; the two
+terminals of A lie in this union, and no other A vertex does. All marks
+are consistent. Hence replacing S\_A by R\_A preserves global IMV
+acceptance. Now replace S\_B by R\_B, using A with its replacement and K
+as exterior, by the same argument. Therefore
+
+\[S_A\cup S_B\sim_H R_A\cup R_B.\]
+
+This proof is valid regardless of whether the child selections are
+internally IMV; an exterior can rescue internal pairs by shortening
+paths. It also permits shared terminal edges in parallel composition.
+Local independence is preserved across the merge because every edge
+belongs to a child and the shared marks agree.
+
+For a standalone connected piece H, contextual equivalence implies
+identical standalone IMV acceptance: attach an otherwise unmarked
+terminal-to-terminal path of length \textgreater{} h (mark its terminals
+exactly as in H). This adds no selected interior vertices, creates no
+adjacency between previously nonadjacent H vertices, and cannot
+contribute a shortest path between two H vertices, either before or
+after obstacle removal if the original shortest distance must be
+preserved. Thus acceptance in this context is exactly acceptance in H.
+
+\subsubsection{Representative dynamic program (main
+theorem)}\label{representative-dynamic-program-main-theorem}
+
+At every expression node H keep a dictionary keyed by v0.19 signatures,
+but interpret each entry as an aggregate of actual independent
+selections contextually equivalent to a stored representative R with
+that key. Actual selections in a bucket need NOT have that literal
+signature. Each bucket has consistent terminal marks. Buckets partition
+the independent selections of H. Its weight is the sum of the monomials
+of those selections, excluding the two current terminal variables. Store
+one representative per bucket regardless of the evaluated weight (a zero
+or negative aggregate does not justify pruning).
+
+At an edge leaf, the three independent selections are empty and either
+endpoint; all weights are 1. At a parallel join, iterate all
+child-bucket pairs with equal boundary marks; combine their
+representatives, compute its signature by the v0.19 procedure, and add
+the product of the child weights to that key. At a series join, match
+the marks at the common vertex u; compute the new representative
+signature, and add the product of the child weights times z\_u if u is
+marked. Retain any one of the candidate representatives for each
+identical new key. Every consistent pair describes a unique union of
+actual selections, since its restrictions to each child are unique.
+Their contextual equivalence to the candidate representative follows
+from the contextual-congruence argument above (Section 8). Different
+pairs mapped to the same key are equivalent by v0.19 and transitivity,
+so the dictionary invariant holds. This proves the invariant inductively
+and rules out duplicate monomials, even though terminal variables are
+omitted locally: keys distinguish terminal marks and terminal weights
+are restored at the correct join or root.
+
+At the root, test the representative of each bucket for standalone IMV.
+By the standalone-acceptance argument in Section 8, this accepts exactly
+all its actual selections or none. Multiply accepted bucket weights by
+the variables of the marked outer terminals, and sum. The resulting
+polynomial is precisely \(\sum_{S\in\mathcal F(G)}\prod_{v\in S}z_v\),
+over all selected sets including the empty set. There is no requirement
+that raw signature updates be deterministic functions of raw child keys
+alone; recomputation on one stored representative is sufficient. No
+claim of raw signature congruence or optimal state count is made.
+
+\subsubsection{Bounds and corollaries}\label{bounds-and-corollaries}
+
+Each node has at most O(n\^{}7) keys (n is the total number of distinct
+vertices) and O(n\^{}14) candidate pairs. Each pair contributes a
+constant number of addition/multiplication gates, with variables
+introduced exactly once per monomial. Thus the circuit size is O(L
+n\^{}14), and the structural construction takes O(L n\^{}16) elementary
+graph/arithmetic operations for simple TTSP graphs: they are sparse
+(treewidth at most two, hence O(n) edges); a signature can be recomputed
+in O(n(n+m))=O(n\^{}2) using v0.19 Theorem C. Representative union and
+independence tests cost at most O(n+m). Root representative tests can
+use the same single-source obstacle-deletion method, or the slower
+pairwise BFS (still dominated by the stated bound). For a reduced
+edge-disjoint expression of a simple TTSP graph, L=O(n), giving
+O(n\^{}15) circuit size and O(n\^{}17) construction time. For general
+supplied expressions with repeated parallel edges retain L explicitly.
+These are conservative worst-case bounds, not runtime predictions. No
+claim of fixed-parameter tractability in separator size or optimal
+exponent. No full multivariate expansion or bit-complexity bound is
+asserted. An implementation can avoid retaining all BFS caches between
+candidate calculations; the verifier prioritizes clarity instead.
+
+The circuit has no subtraction or division; numeric evaluation,
+reverse-mode differentiation, and max-plus optimization follow by
+standard methods. For max-plus witnesses keep a separate optimizing
+selection per bucket (not necessarily the structural representative). At
+each merge concatenate the optimizing child witnesses, adding the series
+vertex's weight exactly once if selected. Contextual equivalence
+guarantees the witness is accepted if its structural representative is
+accepted at the root. This holds for negative weights and ties,
+including the empty set. Arithmetic circuit construction depends only on
+the graph and expression, not evaluated weights. The proof extends to
+any two-terminal expression with additional fixed small base pieces by
+exhaustive local independent-set initialization (not arbitrary
+treewidth-two graphs).
+
+\section{9. Computational evidence and
+limitations}\label{computational-evidence-and-limitations}
+
+\subsection{9.1 Author-side finite
+tests}\label{author-side-finite-tests}
+
+The public reproduction archive preserves selected author verification
+snapshots without altering their original manifests. Intermediate
+versions are identified by their original names. The following are test
+cases or test visits, not counts of distinct isomorphism classes unless
+explicitly stated. Subset counts overlap across versions and are not
+summed as if independent. All the reported final-run mismatch counters
+were zero in the indicated scope.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Snapshot
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Verification scope
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Recorded result
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+v0.3 / v0.5 & 278 block cases; 830,070 subsets; 2,590 roots & PASS \\
+v0.5 & Paths, stars, cliques at 4,096 vertices; 9 root tests & PASS \\
+v0.9 & 100 mixed graphs; 614,400 subsets; 3,750 weighted/witness checks
+& PASS \\
+v0.11 & 23 theta cases, 7 additional fixed cores, 231 parent positions &
+PASS \\
+v0.14 & 23 theta cases, 176 parents; 176,299 eligible-pair checks
+incl.~larger tests & PASS \\
+v0.15 & 7,962 substitution cases; 619,284 subsets & PASS \\
+v0.16 & 7,996 cases; 597,536 subsets; 2,432 changed roots & PASS \\
+v0.17 & 240 expressions; 818 internal nodes; 116,428 internal subset
+visits & PASS \\
+v0.18 & 22,440 path checks; 1,365 matrix entries; 43,648 arbitrary-piece
+checks; 10,864 damage checks & PASS \\
+v0.19 & 2,009 joins; 205,012 subsets; 70,640 fast-signature checks &
+PASS \\
+v0.20 & 435 expressions; 28,344 subsets; 38,982 candidate pairs; 5,570
+exact terms & PASS \\
+\end{longtable}
+
+The v0.20 exact-polynomial test assigns each subset a unique binary
+position and compares the resulting integer encoding and term count with
+exhaustive enumeration. This is a small-case exact test, not a
+polynomial-time representation for arbitrary inputs. The large paths
+(17, 33, 65 vertices) are checked against analytic values; their largest
+state tables have 321, 1,661 and 9,461 entries. These are observations,
+not complexity bounds. The v0.13 original extended run was incomplete
+and remains so; the v0.14 completed run supersedes it.
+
+The author supplied Windows 10 (build 19045), Python 3.12.10 console
+evidence for v0.3, v0.5 and v0.20. The v0.20 main run reported 47.63
+seconds, followed by exact polynomial PASS. At manuscript assembly the
+v0.20 main and exact-polynomial scripts were re-run under Linux,
+returning PASS with the same deterministic counts (main elapsed 21.399
+seconds); the new logs are included. These are author-reported console
+transcriptions, not independently acquired raw device evidence. The
+independent auditors used Linux and did not reproduce Windows execution.
+No separate Windows run of every intermediate version is claimed.
+
+\subsection{9.2 Independent AI audit and adversarial
+tests}\label{independent-ai-audit-and-adversarial-tests}
+
+The cumulative and delta audits used independently coded enumeration
+from the IMV definition, structural checks, and mutation testing. The
+cumulative report recorded all 13 author verifier invocations as
+passing. The following selected checks are supported by the two audit
+reports and their logs. A PASS in a bounded test is not a proof of
+universal correctness.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Audit scope
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Independent evidence
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+TTSP cumulative & 1,619 exhaustive small ordered expressions with at
+most six edge leaves, plus random tests; exact family agreement
+reported \\
+Split interface & 710 internal nodes; state families agreed \\
+Theta transfer delta & 176 small and 48 medium parent conditions against
+the exhaustive oracle (\(q\le12\)); 21 larger conditions against
+independent class decomposition (\(q\le17\)) \\
+Hybrid delta & 800 generic + 1,100 targeted graph cases; IMV and
+independence polynomials agreed \\
+Two-terminal delta & 376,460 tested signature pairs; zero disagreements
+in the normal rule \\
+TTSP targeted delta & 200 expressions, up to 13 vertices; zero
+normal-polynomial mismatches \\
+\end{longtable}
+
+For the signature-pair tests, dropping the lower endpoint of \(I\)
+produced 21,880 wrong decisions; dropping the upper endpoint produced
+115,014; dropping \(J\) produced 19,571. On the 200-expression targeted
+DP suite these changes produced 90, 25 and 16 incorrect polynomials,
+respectively. Dropping all of \(I\) produced 148. The theta mutations
+(four types) and hybrid mutations (nine types across the generic and
+targeted populations) were detected; some detections were assertion
+failures or exceptions rather than directly measured wrong numerical
+outputs. These are detection-power checks, not mathematical minimality
+results. The preceding cumulative small TTSP suite did not detect two
+mutations, so the targeted delta suite was added specifically to
+challenge them. The auditors reported and corrected bugs in their own
+test code, rather than silently treating the resulting mismatches as
+author errors.
+
+\textbf{Record reconciliation.} The delta narrative reports 900 generic
+hybrid cases, while the successful generic log lists 300 + 300 + 200 =
+800. We use the directly logged 800 and 1,900 total (not 2,000). The
+targeted population remains 1,100. The exact 376,460 signature-pair
+count is the sum of the two runs selected by the delta report (191,548
+and 184,912); the additional intermediate run in the log is not
+included. No other unverified aggregate is inferred.
+
+\textbf{Overall audit status:} MATHEMATICS / IMPLEMENTATION /
+COMPLEXITY: CONDITIONAL PASS; no mathematical flaw or counterexample
+reported in these audits. The delta report explicitly retains the
+cumulative conditional assessment. The previously outstanding close
+reading and independent implementations were addressed as described; the
+upper bounds are theoretical, not validated asymptotic exponents. The
+finite audits do not constitute a machine-checked proof or human peer
+review. The hybrid gate-count scaling and separation family were not
+independently measured in the delta audit; the theoretical argument is
+retained. The auditors did not investigate novelty. The full original
+reports and code are retained privately pending a separate release
+decision; the reproduction archive includes author-side tests, not the
+private audit archives.
+
+\subsection{9.3 Implementation and complexity
+limitations}\label{implementation-and-complexity-limitations}
+
+The code is verification-oriented: it uses supplied expressions or
+decompositions, small explicit families and reference BFS routines. It
+is not a general graph recognizer, a production compiler that
+materializes all circuit gates, or a benchmark of practical speed on
+arbitrary large input. The proofs specify uniform construction bounds;
+for supplied non-reduced expressions the \(L\) factor is explicit. Exact
+integer evaluations can require growing bit lengths. Positive circuit
+corollaries are arithmetic-operation statements; explicit expansion can
+be exponential. The earlier v0.8 signed ring transfer is not used to
+justify max-plus substitution. No FPT result in separator size alone, no
+arbitrary treewidth-two result, no optimal exponent or minimal-state
+claim, and no resolution of any general IMV coloring conjecture is
+asserted.
+
+\section{10. Proof crosswalk and
+reproduction}\label{proof-crosswalk-and-reproduction}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Final section
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Audited proof record
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Status in manuscript
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+2 & v0.5 (incorporating v0.3--v0.4) & Final ordinary clique/block
+proof \\
+3 & v0.6, v0.9 & General block transfer and final positive cycle
+transfer \\
+4.1 & v0.10 & Occupancy and fixed-endpoint hull lemmas \\
+4.2 & v0.11 & Paired tails and separate parent flags; fixed-core
+bound \\
+4.3 & v0.12 & Tensor transfer used for low obstacle counts \\
+4.4 & v0.13 & Single-port and higher-obstacle classification \\
+4.5 & v0.14 & Final simultaneous projection bound \\
+5 & v0.15, v0.16 & Module substitution and combined block/module
+transfer \\
+6 & v0.17 & Split interface \\
+7 & v0.18, v0.19 & Context lower bound and full signature \\
+8 & v0.20 & Contextual congruence and representative DP \\
+\end{longtable}
+
+The author-verification archive contains the commands, data, original
+proof records, and historical logs for selected snapshots, with original
+package hashes. It also includes a portable runner for checking the ZIPs
+and running the primary suites in isolated directories. The reproduction
+archive excludes private independent-audit material. The manuscript
+replaces preliminary v0.1 formulas, historical claims of pending audits,
+and obsolete intermediate bounds with the final scope and evidence. The
+good/bad flags of v0.11 are used throughout the paired-tail arguments.
+The title and integrated exposition are new editorial choices; the
+underlying final claims retain their conditional audit status. Release
+is not authorized by this candidate.
+
+\clearpage
+
+\section{References (partial)}\label{references-partial}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Brešar, B., et al.~\emph{Independent mutual-visibility coloring and
+  related concepts}. Aequationes Mathematicae 100, 48 (2026).
+  \href{https://doi.org/10.1007/s00010-026-01280-y}{DOI}.
+\item
+  Bujtás, C., Klavžar, S., Tian, J. \emph{Visibility polynomials, dual
+  visibility spectrum, and characterization of total mutual-visibility
+  sets}. Aequationes Mathematicae 99, 1883--1901 (2025).
+  \href{https://doi.org/10.1007/s00010-025-01197-y}{DOI}.
+\item
+  \emph{On the Visibility Polynomial of Graphs}.
+  \href{https://arxiv.org/abs/2507.01851}{arXiv:2507.01851}.
+\item
+  Cicerone, S., Di Stefano, G. \emph{Characterizing and computing in
+  linear time mutual-visibility parameters in distance-hereditary
+  graphs}. Discrete Applied Mathematics (2025).
+  \href{https://doi.org/10.1016/j.dam.2025.07.026}{DOI}.
+\item
+  Gioan, E., Paul, C. \emph{Split decomposition and graph-labelled
+  trees, algorithms for fully-decomposable graphs}. Advances in Applied
+  Mathematics (2012).
+  \href{https://www.lirmm.fr/~gioan/telecharger/2012\%20Gioan\%20Paul\%20-\%20Split-decomposition\%20and\%20graph-labelled\%20trees\%2C\%20algorithms\%20for\%20fully\%20decomposable\%20graphs\%20\%5BAdv.Appl.Math.\%5D.pdf}{Author
+  copy}.
+\item
+  \emph{Parameterized Algorithms for Modular-Width}.
+  \href{https://arxiv.org/abs/1308.2858}{arXiv:1308.2858}.
+\item
+  \emph{Efficient and Adaptive Parameterized Algorithms on Modular
+  Decompositions}. ESA 2018.
+  \href{https://doi.org/10.4230/LIPIcs.ESA.2018.55}{DOI}.
+\item
+  \emph{Computing Graph Distances Parameterized by Treewidth and
+  Diameter}. IPEC 2016.
+  \href{https://doi.org/10.4230/LIPIcs.IPEC.2016.16}{DOI}.
+\item
+  Jansen, B. M. P., Wulms, J. J. H. M. \emph{Lower Bounds for Protrusion
+  Replacement by Counting Equivalence Classes}. IPEC 2016.
+  \href{https://doi.org/10.4230/LIPIcs.IPEC.2016.17}{DOI}.
+\item
+  \emph{Boundaried Kernelization via Representative Sets}. IPEC 2025.
+  \href{https://drops.dagstuhl.de/storage/00lipics/lipics-vol358-ipec2025/html/LIPIcs.IPEC.2025.6/LIPIcs.IPEC.2025.6.html}{Proceedings
+  article}.
+\item
+  Oum, S. \emph{Rank-width and vertex-minors}. Journal of Combinatorial
+  Theory, Series B (2005).
+  \href{https://www.sciencedirect.com/science/article/pii/S0095895605000389}{Article}.
+\item
+  Courcelle, B., Kanté, M. M. \emph{On parse trees and
+  Myhill--Nerode-type tools for handling graphs of bounded rank-width}.
+  Discrete Applied Mathematics.
+  \href{https://doi.org/10.1016/j.dam.2009.10.018}{DOI}.
+\item
+  Chakraborty, D., Ordyniak, S., Siebertz, S. \emph{Model Checking for
+  Metric Extensions of Monadic Second-Order Logic}. Preprint (2026).
+  \href{https://arxiv.org/abs/2610.41974}{arXiv:2610.41974}.
+\item
+  \emph{Independent mutual-visibility sets and distance edge-critical
+  graphs}. \href{https://arxiv.org/abs/2602.23403}{arXiv}.
+\item
+  Di Stefano, G. \emph{Mutual visibility in graphs}.
+  \href{https://arxiv.org/abs/2105.02722}{arXiv:2105.02722}.
+\end{enumerate}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+Research No.~90 • v1.0 reproofread candidate • 30 November 2026.
+
+PUBLICATION HOLD / NOVELTY INCONCLUSIVE / REFERENCES PARTIAL / NOT HUMAN
+PEER REVIEWED / All rights reserved.
+
+\end{document}
